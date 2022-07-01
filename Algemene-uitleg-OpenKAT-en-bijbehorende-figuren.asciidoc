@@ -1,10 +1,10 @@
-== Algemene uitleg OpenKAT
+= Algemene uitleg OpenKAT
 
 Ten behoeve van presentaties en besprekingen over OpenKAT zijn brochures en enkele infografieken gemaakt.
 
 Meer gedetailleerde informatie in de vorm van functionele documentatie, installatiehandleidingen etc zijn in de maak. 
 
-=== Algemene PDF over OpenKAT (nl)
+== Algemene PDF over OpenKAT (nl)
 
 De algemene toelichting op OpenKAT is te vinden in deze brochure (PDF). 
 
@@ -14,7 +14,7 @@ link:files/introductie_OpenKAT_V20220621.pdf[introductie OpenKAT V20220621.pdf]
 
 
  
-=== Handleiding over het maken van Boefjes (UK) 
+== Handleiding over het maken van Boefjes (UK) 
 
 De handleiding voor het maken van boefjes is te vinden op deze wiki en als PDF: 
 
@@ -23,7 +23,7 @@ link:My-first-Boefje[Handleiding Boefjes (wiki)]
 
 link:files/Boefjes1105_1042.pdf[Handleiding Boefjes (pdf)]
 
-=== Infografieken OpenKAT
+== Infografieken OpenKAT
 
 De infografieken zijn opgenomen in de algemene documentatie over OpenKAT en hier apart als PDF te downloaden. 
 
