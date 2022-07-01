@@ -1,0 +1,58 @@
+== Wat is OpenKAT?
+
+OpenKAT heeft als doel het monitoren, registreren en analyseren van de status van informatiesystemen. OpenKAT scant netwerken, analyseert kwetsbaarheden en maakt toegankelijke rapporteren. Het integreert de meest gebruikte netwerktools en scansoftware in een modulair framework, heeft toegang tot externe databases zoals shodan en combineert de informatie uit al deze bronnen in overzichtelijke rapportages. 
+
+Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vinden in de functionele documentatie en in de algemene brochure. 
+
+* link:functioneel[Functionele documentatie]
+
+* link:brochure[Brochures en infografieken]
+
+== Installatie van OpenKAT
+
+Installatie op een lokale machine is direct mogelijk met de installatiehandleiding zodat het pakket gebruikt kan worden voor een eerste kennismaking met de software. De stap naar productie vraagt om keuzes met betrekking tot infrastructuur, beveiliging en configuratie die in de installatiehandleiding worden toegelicht. 
+
+De standaard installatie van OpenKAT is geschikt om te experimenteren. Voor toepassing in productie of op systemen die direct aan het internet hangen moeten keuzes gemaakt worden met betrekking tot de configuratie, het inrichten van de databases en de aansluiting op de bestaande infrastructuur. 
+
+* link:Installatiehandleiding-KAT[Installatiehandleiding]
+
+Gebruik ook de instellingen voor de hardening van de default installatie: 
+
+* link:Installatiehandleiding:-hardening[Hardening settings]
+
+De infrastructuur die een installatie oplevert wordt op hoofdlijnen hier beschreven: 
+
+* link:Infrastructuur-en-voorbeeldinstallatie[Infrastructuur en voorbeeldinstallatie]
+
+== Gebruikershandleiding
+
+De bediening van OpenKAT is heel eenvoudig, tegelijkertijd bevat de frontend talloze filteropties waar je mee aan de slag kunt om specifieke vragen te beantwoorden. De hoofdlijnen worden in de gebruikershandleiding uitgelegd. 
+
+* link:Gebruikershandleiding-OpenKAT[Gebruikershandleiding]
+
+== KAT-alogus: welke boefjes zijn er?
+
+Het overzicht met boefjes die in de standaard installatie zijn opgenomen is te vinden in de github repo. De readme's uit deze repo zijn hier in een handig overzicht opgenomen, zodat een goed beeld ontstaat van de mogelijkheden van de standaard installatie: 
+
+* link:Overzicht-Boefjes[Boefjes overzicht]
+
+== Zelf plugins toevoegen
+
+My first Boefje beschrijft hoe nieuwe boefjes gemaakt kunnen worden.
+
+* link:My-first-Boefje[My First Boefje]
+
+Plugins maken: Boefjes, Whiskers en Bits legt de concepten uit. 
+
+* link:Plugins-maken:-Boefjes,-Whiskers-en-Bits[Zelf plugins maken]
+
+== Frontend en vormgeving
+
+De voorbeelden in de documentatie gaan uit van OpenKAT gebaseerd op de huisstijl van de rijksoverheid. De versie die publiek gemaakt wordt kan voor de eigen organisatie worden geconfigureerd. Hiervoor is documentatie beschikbaar in de github van Rocky. OpenKAT kent een strikte scheiding tussen functionaliteit en vorm waardoor aanpassingen eenvoudig mogelijk zijn. 
+
+* https://github.com/minvws/nl-kat-rocky
+
+Om de scheiding tussen content en style mogelijk te maken maakt OpenKAT gebruik van een apart framework genaamd 'Manon Open'. Dit framework is niet alleen voor OpenKAT geschikt, maar kan breder worden toegepast om eenvoudig te beheren en toegankelijke websites te bouwen. 
+
+* link:Manon-Open---framework-voor-de-frontend-van-OpenKAT[Manon Open]
+
