@@ -16,7 +16,7 @@ Het huidige systeem is bedoeld om een bijdrage te leveren aan informatiebeveilig
 
 OpenKAT wordt onder de EU Public Licence beschikbaar gesteld als open source software. Dit houdt in dat de software vrij beschikbaar is, aangepast mag worden en verder kan worden verspreid binnen de voorwaarden van de licentie. Hierdoor kunnen toevoegingen eenvoudig publiek gemaakt worden en zijn ze bruikbaar voor de hele community van OpenKAT gebruikers.
 
-image::files172068834-c18ced23-0fb5-4c34-907e-0b8d5973675f.png[FLOW OpenKAT]
+image::https://user-images.githubusercontent.com/76487016/172068834-c18ced23-0fb5-4c34-907e-0b8d5973675f.png[FLOW OpenKAT]
 
 == Basisconcepten
 
@@ -26,7 +26,7 @@ Centraal in OpenKAT zijn de objecten en het datamodel. Objecten ontstaan door he
 
 De informatie die OpenKAT verzamelt wordt opgeslagen als objecten. Deze objecten zijn onderdeel van een datamodel. Het datamodel is de logische samenhang van alle objecten en biedt de basis voor analyse en rapportages. Bij OpenKAT zit een datamodel geschikt voor informatiebeveiliging, maar het kan worden uitgebreid of aangepast voor andere toepas­singen. Een object is bijvoorbeeld ‘een IP adres’ of ‘een hostname’. Als er een hostname is, verwacht OpenKAT op basis van het datamodel ook een IP-adres en mogelijke open poorten. Afhankelijk van de vrijwaring die gegeven is wordt hier vervolgens op gescand, wat weer meer informatie oplevert, die weer aanleiding kan zijn voor nieuwe scans. Dit proces gaat door tot OpenKAT het gehele datamodel voor deze hostname heeft afge­zocht. Hoe ver OpenKAT gaat met zoeken hangt af van de vrijwaringen.
 
-image::files/172068892-d8bb4552-5d4e-42d5-bd94-d1fb1b6d18b7.png[Aansturing OpenKAT]
+image::https://user-images.githubusercontent.com/76487016/172068892-d8bb4552-5d4e-42d5-bd94-d1fb1b6d18b7.png[Aansturing OpenKAT]
 
 === Vrijwaringen
 
@@ -51,7 +51,7 @@ Indien OpenKAT gebruikt wordt voor verschil­lende organisaties krijgt elke orga
 
 Het systeem kent vier delen: informatieverzameling, opslag, analyse en rapportage.
 
-image::files/172068915-d48ba828-2775-42f3-8e39-8788f4873c9a.png[Modules OpenKAT]
+image::https://user-images.githubusercontent.com/76487016/172068915-d48ba828-2775-42f3-8e39-8788f4873c9a.png[Modules OpenKAT]
 
 === Verzamelen: Boefjes en Whiskers 
 
@@ -175,8 +175,6 @@ Denkbaar maar nog niet geimplementeerd is een soort federated OpenKAT installati
 == Modules
 
 De functionaliteit van OpenKAT is te verdelen in vier categorieen: verzamelen, opslaan, analyseren en rapporteren. De onderdelen van OpenKAT worden aan de hand van deze indeling toegelicht. De aansturing van OpenKAT wordt gedaan door de scheduler, die met de verschillende onderdelen communiceert. 
-
-[ infraplaat maken ] 
 
 === Verzamelen: Boefjes en Whiskers
 
@@ -312,8 +310,7 @@ Nog niet geimplementeerd maar wel interessant is het scannen op basis van bevind
 
 De scheduler die de normalizer aanstuurt reageert op nieuwe bestanden in Bytes. Op basis hiervan worden normalizers ingezet die aansluiten bij het mime-type dat ze kunnen verwerken. Op dit moment zijn de normalizers in het boefje gedefinieerd, het is echter de bedoeling dit volledig los te koppelen. Afhankelijk van de output van de normalizer gaat de informatie naar Octopoes of wordt deze door andere normalizers verder bewerkt. Zo is de normalizer die een .zip bestand uitpakt een tussenstap op weg naar de inzet van andere normalizers, die uit de individuele bestanden weer objecten kunnen halen. 
 
-De repo met Mula: 
-https://github.com/minvws/nl-kat-mula
+De repo met Mula: https://github.com/minvws/nl-kat-mula
 
 === Opslag
 
@@ -337,8 +334,7 @@ Elk object in Octopoes heeft zijn basis in observaties die zijn opgeslagen in By
 
 Als het datamodel wordt aangepast is het mogelijk om Bytes opnieuw te raadplegen en de objecten aan te vullen. Zo is het ook mogelijk om nieuwe analyses te doen op oudere data, als bijvoorbeeld een nieuwe kwetsbaarheid aan het licht komt. 
 
-De repo met Octopoes: 
-https://github.com/minvws/nl-kat-octopoes
+De repo met Octopoes: https://github.com/minvws/nl-kat-octopoes
 
 De werking van Octopoes en de Octopoes API wordt hier nader toegelicht: 
 https://github.com/minvws/nl-kat-octopoes/blob/main/README.md
