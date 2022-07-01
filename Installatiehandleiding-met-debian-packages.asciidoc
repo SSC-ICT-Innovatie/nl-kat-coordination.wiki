@@ -56,9 +56,9 @@ systemctl restart nginx
 
 Kopieer de waarde van `BYTES_PASSWORD` in `/etc/kat/bytes.conf` naar de variabele met dezelfde naam in de volgende bestanden:
 
-/etc/kat/rocky.conf
-/etc/kat/boefjes.conf
-/etc/kat/mula.conf
+- /etc/kat/rocky.conf
+- /etc/kat/boefjes.conf
+- /etc/kat/mula.conf
 
 Er is een dirty oneliner beschikbaar die dit voor je doet:
 ----
