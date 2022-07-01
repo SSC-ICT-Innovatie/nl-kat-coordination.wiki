@@ -1,6 +1,8 @@
-== Wat is OpenKAT?
+= Wat is OpenKAT?
 
 OpenKAT heeft als doel het monitoren, registreren en analyseren van de status van informatiesystemen. OpenKAT scant netwerken, analyseert kwetsbaarheden en maakt toegankelijke rapporteren. Het integreert de meest gebruikte netwerktools en scansoftware in een modulair framework, heeft toegang tot externe databases zoals shodan en combineert de informatie uit al deze bronnen in overzichtelijke rapportages. 
+
+== Algemene documentatie
 
 Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vinden in de functionele documentatie en in de algemene brochure. 
 
