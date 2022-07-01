@@ -54,7 +54,7 @@ systemctl restart nginx
 
 == Configureer bytes credentials
 
-Kopieer de waarde van BYTES_PASSWORD in /etc/kat/bytes.conf naar de variabele met dezelfde naam in de volgende bestanden:
+Kopieer de waarde van `BYTES_PASSWORD` in `/etc/kat/bytes.conf` naar de variabele met dezelfde naam in de volgende bestanden:
 
 /etc/kat/rocky.conf
 /etc/kat/boefjes.conf
