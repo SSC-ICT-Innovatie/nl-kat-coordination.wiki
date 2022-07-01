@@ -1,14 +1,8 @@
 = Algemene uitleg OpenKAT
 
-Ten behoeve van presentaties en besprekingen over OpenKAT zijn brochures en enkele infografieken gemaakt.
+De algemene toelichting op OpenKAT is te vinden link:files/introductie_OpenKAT_V20220621.pdf[in deze brochure (PDF)] en in link:https://github.com/minvws/nl-kat-coordination/wiki/Functionele-documentatie[de functionele documentatie].
 
-Meer gedetailleerde informatie in de vorm van functionele documentatie, installatiehandleidingen etc zijn in de maak. 
-
-== Algemene PDF over OpenKAT (nl)
-
-De algemene toelichting op OpenKAT is te vinden link:files/introductie_OpenKAT_V20220621.pdf[in deze brochure (PDF)]. 
-
-De actuele versie is van 21 juni 2022.
+De actuele versie van de brochure is van 21 juni 2022.
 
 image::https://user-images.githubusercontent.com/76487016/176947568-08b935c7-6bdf-492e-b765-00b370341079.png[brochure]
 
