@@ -50,7 +50,9 @@ Plugins maken: Boefjes, Whiskers en Bits legt de concepten uit.
 
 De voorbeelden in de documentatie gaan uit van OpenKAT gebaseerd op de huisstijl van de rijksoverheid. De versie die publiek gemaakt wordt kan voor de eigen organisatie worden geconfigureerd. Hiervoor is documentatie beschikbaar in de github van Rocky. OpenKAT kent een strikte scheiding tussen functionaliteit en vorm waardoor aanpassingen eenvoudig mogelijk zijn. 
 
-* https://github.com/minvws/nl-kat-rocky
+* link:https://github.com/minvws/nl-kat-rocky[Rocky, de frontend van OpenKAT]
+
+== Framework voor de frontend
 
 Om de scheiding tussen content en style mogelijk te maken maakt OpenKAT gebruik van een apart framework genaamd 'Manon Open'. Dit framework is niet alleen voor OpenKAT geschikt, maar kan breder worden toegepast om eenvoudig te beheren en toegankelijke websites te bouwen. 
 
