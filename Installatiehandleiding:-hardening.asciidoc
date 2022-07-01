@@ -1,7 +1,7 @@
 
 = Hardening OpenKAT
 
-De standaard installatie van OpenKAT is geschikt voor lokaal gebruik. Installeer je de software in een productieomgeving, zorg dan dat je een veilige configuratie draait. De volgende aanpassingen zijn een eerste stap: 
+Hardening is het veilig maken van je omgeving. De standaard installatie van OpenKAT is geschikt voor lokaal gebruik. Installeer je de software in een productieomgeving, zorg dan dat je een veilige configuratie draait. De volgende aanpassingen zijn een eerste stap: 
 
 == Password Django installatie
 
