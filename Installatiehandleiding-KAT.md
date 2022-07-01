@@ -5,7 +5,7 @@ OpenKAT is een modulair framework om informatiesystemen te monitoren, registrere
 ## 1. Benodigdheden
 Je hebt de volgende dingen nodig om  OpenKAT te installeren: 
 
-- Een computer met een Linux-installatie. In dit document gebruiken we Ubuntu, maar op veel andere distributies werkt het op een vergelijkbare manier. Later voegen we ook instructies toe voor MacOS. (ook voor Windows? nog te bepalen)
+- Een computer met een Linux-installatie. In dit document gebruiken we Ubuntu, maar op veel andere distributies werkt het op een vergelijkbare manier. Later voegen we ook instructies toe voor MacOS.
 - Docker. Als je dit nog niet hebt, installeer je dit eerst in hoofdstuk 2.
 - De GitHub-repository van Tim Abang: [https://github.com/minvws/nl-kat-coordination/](https://github.com/minvws/nl-kat-coordination/) 
 - Een GitHub-account.
@@ -64,10 +64,6 @@ Nu kan de installatie van OpenKAT beginnen. Dit doen we via git,
 ```console
 $ git clone git@github.com:minvws/nl-kat-coordination.git
 ```
-**LET OP:** het kan zijn dat deze opdracht mislukt met de volgende foutmelding: *Permission denied (publickey)*. In dit geval moet je een ssh-key maken en deze toevoegen aan je GitHub-account. Instructies hiervoor vind je hier:
-- [Een key maken](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-- [Een key toevoegen aan je GitHub-account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
-
 2. Ga naar de map die is aangemaakt:
 ```console
 $ cd nl-kat-coordination
@@ -111,10 +107,11 @@ $ docker exec -it nl-kat-coordination_rocky_1 python3 /app/rocky/manage.py loadd
 ```console
 $ pip install -e nl-kat-coordination-octopoes-core
 ```
-## 5. Tot slot
-Wanneer de installatie voltooid is, kun je aan de slag met OpenKAT. Hiervoor kun je het beste beginnen bij de [Gebruikershandleiding OpenKAT](https://github.com/minvws/nl-kat-coordination/wiki/Gebruikershandleiding-OpenKAT) op de wiki. 
-
-## 6. Hardening
+## 5. Hardening
 Als je OpenKAT in een productieomgeving wilt gebruiken, gebruik dan de settings voor de hardening van de default setup: 
 
 [Hardening settings](https://github.com/minvws/nl-kat-coordination/wiki/Installatiehandleiding:-hardening)
+
+## 6. Tot slot
+Wanneer de installatie voltooid is, kun je aan de slag met OpenKAT. Hiervoor kun je het beste beginnen bij de [Gebruikershandleiding OpenKAT](https://github.com/minvws/nl-kat-coordination/wiki/Gebruikershandleiding-OpenKAT) op de wiki. 
+
