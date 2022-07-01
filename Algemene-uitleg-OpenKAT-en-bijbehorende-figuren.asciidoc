@@ -6,9 +6,11 @@ Meer gedetailleerde informatie in de vorm van functionele documentatie, installa
 
 == Algemene PDF over OpenKAT (nl)
 
-De algemene toelichting op OpenKAT is te vinden in deze brochure (PDF). 
+De algemene toelichting op OpenKAT is te vinden link:files/introductie_OpenKAT_V20220621.pdf[in deze brochure (PDF)]. 
 
-De actuele versie is van 21 juni 2022: link:files/introductie_OpenKAT_V20220621.pdf[introductie OpenKAT V20220621.pdf]
+De actuele versie is van 21 juni 2022.
+
+image::https://user-images.githubusercontent.com/76487016/176947568-08b935c7-6bdf-492e-b765-00b370341079.png[brochure]
 
 == Infografieken OpenKAT
 
