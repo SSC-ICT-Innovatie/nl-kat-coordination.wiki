@@ -1,0 +1,77 @@
+= Installatie met debian packages [concept]
+
+Om OpenKAT te installeren met packages kun je deze zodra ze beschikbaar zijn downloaden vanaf https://kat.rdosecurity.nl/debian/
+
+De installatie van OpenKAT op deze manier is geschikt voor in een testomgeving, niet voor productie. 
+
+== apt install
+
+Download de packages naar je home directory. Installeer ze met apt install: 
+
+----
+sudo apt install ~/kat-*_all.deb
+----
+
+Maak de admin aan voor OpenKAT met manage.py. Vul de gevraagde gegevens in; username, password en mailadres.
+
+----
+python manage.py createsuperuser
+----
+
+Maak een organisatie aan voor OpenKAT:
+
+----
+rocky-cli setup_dev_organization --username <username>
+----
+
+Installeer de xtdb met het setup script uit de directory kat-octopoes:
+
+----
+/usr/share/kat-octopoes/scripts/setup-xtdb.sh
+----
+
+== Configureer SSL op testomgeving
+
+Om rocky te draaien moet ssl geconfigureerd worden. Dit is geschikt om een lokale testomgeving in te richten en niet aan te raden voor productie. 
+
+----
+openssl req -x509 -newkey rsa:4096 -keyout /etc/nginx/key.pem -out /etc/nginx/cert.pem -sha256 -days 365 -nodes -subj '/CN=rocky.local'
+----
+
+Vervang in `/etc/nginx/sites-enabled/kat-rocky` de variabele `listen 8000` door `listen 8000 ssl`. 
+
+Voeg het volgende toe aan de host:
+
+----
+ssl_certificate /etc/nginx/cert.pem;
+ssl_certificate_key /etc/nginx/key.pem;
+----
+
+Restart nginx:
+----
+systemctl restart nginx
+----
+
+== Configureer bytes credentials
+
+Kopieer de waarde van BYTES_PASSWORD in /etc/kat/bytes.conf naar de variabele met dezelfde naam in de volgende bestanden:
+
+/etc/kat/rocky.conf
+/etc/kat/boefjes.conf
+/etc/kat/mula.conf
+
+Er is een dirty oneliner beschikbaar die dit voor je doet:
+----
+sed -i "s/BYTES_PASSWORD= *\$/BYTES_PASSWORD=$(cat /etc/kat/bytes.conf | grep BYTES_PASSWORD | awk -F'=' '{ print $2 }')/" /etc/kat/*.conf
+----
+Herstart daarna alle componenten van OpenKAT:
+----
+systemctl restart kat-rocky kat-mula kat-bytes kat-boefjes kat-normalizers kat-katalogus
+----
+
+== Beginnen met OpenKAT
+
+OpenKAT draait nu op je systeem. De frontend is te benaderen vanaf: 
+
+
+https://localhost:8000
