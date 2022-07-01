@@ -12,17 +12,6 @@ De actuele versie is van 21 juni 2022:
 
 link:files/introductie_OpenKAT_V20220621.pdf[introductie OpenKAT V20220621.pdf]
 
-
- 
-== Handleiding over het maken van Boefjes (UK) 
-
-De handleiding voor het maken van boefjes is te vinden op deze wiki en als PDF: 
-
-link:My-first-Boefje[Handleiding Boefjes (wiki)]
-
-
-link:files/Boefjes1105_1042.pdf[Handleiding Boefjes (pdf)]
-
 == Infografieken OpenKAT
 
 De infografieken zijn opgenomen in de algemene documentatie over OpenKAT en hier apart als PDF te downloaden. 
