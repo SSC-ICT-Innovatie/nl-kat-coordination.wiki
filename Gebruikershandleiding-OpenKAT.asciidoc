@@ -8,7 +8,7 @@ link:functioneel[OpenKAT: functionele documentatie]
 
 De handleiding doorloopt de stappen in de front end van OpenKAT, laat zien hoe je met accounts kunt omgaan, hoe je rapportages opvraagt en hoe je op basis van het bestaande datamodel vragen kunt beantwoorden. OpenKAT is een systeem met veel configuratieopties. Geen installatie zal volledig hetzelfde zijn, dus deze handleiding richt zich op de hoofdlijn van het systeem. 
 
-image::files/173245799-036e559f-2bf4-4e34-9714-930e8f0ce879.jpg[OpenKAT: Home]
+image:files/173245799-036e559f-2bf4-4e34-9714-930e8f0ce879.jpg[OpenKAT: Home]
 
 == De eerste keer inloggen 
 
