@@ -1,5 +1,5 @@
 ## Sheets
-Here is the manual for creating your first Boefje
+Here is the manual for creating your first Boefje. It predates the Dutch link:https://github.com/minvws/nl-kat-coordination/wiki/Plugins-maken:-Boefjes,-Whiskers-en-Bits['make your own plugin'] page but since this guide is written in English it is still useful for a specific audience. As soon as the documentation is available in English it will be removed. 
 
 ### 0. Cover
 <img width="1280" src="https://user-images.githubusercontent.com/790531/168074239-86e74c57-d6cc-4016-9d4d-ca742d620ca8.png">
