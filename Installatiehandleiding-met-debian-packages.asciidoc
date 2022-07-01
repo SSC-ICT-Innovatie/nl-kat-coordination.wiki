@@ -1,10 +1,10 @@
 = Installatie met debian packages [concept]
 
-Om OpenKAT te installeren met packages kun je deze zodra ze beschikbaar zijn downloaden vanaf https://kat.rdosecurity.nl/debian/
-
-De installatie van OpenKAT op deze manier is geschikt voor in een testomgeving, niet voor productie. 
+OpenKAT is beschikbaar als debian packages. De installatie van OpenKAT op deze manier is geschikt voor in een testomgeving, niet voor productie. 
 
 == apt install
+
+De debian packages zijn hier te vinden: https://kat.rdosecurity.nl/debian/
 
 Download de packages naar je home directory. Installeer ze met apt install: 
 
