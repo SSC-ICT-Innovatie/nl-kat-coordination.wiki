@@ -12,6 +12,9 @@ Download de packages naar je home directory. Installeer ze met apt install:
 sudo apt install ~/kat-*_all.deb
 ----
 
+== User en organisatie aanmaken
+
+
 Maak de admin aan voor OpenKAT. Vul de gevraagde gegevens in; username, password en mailadres.
 
 ----
@@ -23,6 +26,8 @@ Maak een organisatie aan voor OpenKAT:
 ----
 rocky-cli setup_dev_organization --username <username>
 ----
+
+== XTDB installeren
 
 Installeer de xtdb met het setup script uit de directory kat-octopoes:
 
