@@ -6,7 +6,7 @@ Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vin
 
 * link:functioneel[Functionele documentatie]
 
-* link:brochure[Brochures en infografieken]
+* link:Algemene-uitleg-OpenKAT-en-bijbehorende-figuren[Brochures en infografieken]
 
 == Installatie van OpenKAT
 
@@ -18,7 +18,7 @@ De standaard installatie van OpenKAT is geschikt om te experimenteren. Voor toep
 
 Gebruik ook de instellingen voor de hardening van de default installatie: 
 
-* link:Installatiehandleiding:-hardening[Hardening settings]
+* https://github.com/minvws/nl-kat-coordination/wiki/Installatiehandleiding:-hardening[Hardening settings]
 
 De infrastructuur die een installatie oplevert wordt op hoofdlijnen hier beschreven: 
 
