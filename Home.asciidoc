@@ -6,7 +6,7 @@ OpenKAT heeft als doel het monitoren, registreren en analyseren van de status va
 
 Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vinden in de functionele documentatie en in de algemene brochure. 
 
-* link:functioneel[Functionele documentatie]
+* link:Functionele-documentatie[Functionele documentatie]
 
 * link:Algemene-uitleg-OpenKAT-en-bijbehorende-figuren[Brochures en infografieken]
 
