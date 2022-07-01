@@ -44,7 +44,7 @@ My first Boefje beschrijft hoe nieuwe boefjes gemaakt kunnen worden.
 
 Plugins maken: Boefjes, Whiskers en Bits legt de concepten uit. 
 
-* link:Plugins-maken:-Boefjes,-Whiskers-en-Bits[Zelf plugins maken]
+* https://github.com/minvws/nl-kat-coordination/wiki/Plugins-maken:-Boefjes,-Whiskers-en-Bits[Zelf plugins maken]
 
 == Frontend en vormgeving
 
