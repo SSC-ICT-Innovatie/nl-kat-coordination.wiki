@@ -3,6 +3,12 @@
 
 De frontend van OpenKAT maakt net als veel andere sites die zijn gebouwd tijdens de pandemie gebruik van 'Manon', een sterk framework voor het snel bouwen en eenvoudig beheren van rijkshuisstijl conforme websites. Net zoals OpenKAT een aanpassing is van KAT is voor Manon een 'Manon Open' beschikbaar, zodat dit framework beschikbaar komt voor een grotere groep gebruikers. 
 
+== Repository op Github
+
+Manon heeft haar eigen repository op Github, waar alle bestanden en de uitgebreide documentatie te vinden zijn. Het pakket kan worden gebuild en aangepast aan de specifieke situatie. Zo is er een uitgebreide catalogus opgenomen met componenten, variabelen en mogelijkheden, uitgeschreven om direct toegepast te worden in de eigen huisstijl. 
+
+https://github.com/minvws/nl-rdo-rijksoverheid-ui
+
 == Scheiding van content en styles
 
 Uitgangspunt bij het bouwen van een website is de scheiding tussen content, markup, beeld, CSS en eventueel javascript. Hoe strikter deze gescheiden zijn, des te eenvoudiger is het om een toegankelijke en goed te beheren website te bouwen. Het is niet eenvoudig om een goed framework te vinden waarin dit consequent wordt toegepast. Hiervoor is 'Manon Open' geschreven, dat een strikte scheiding hanteert tussen de content, markup en styles. 
@@ -24,12 +30,6 @@ Een ander voordeel is de onderhoudbaarheid van de code van een website. Aanpassi
 == Toegankelijkheidsverklaring
 
 De overheid wil dat informatie toegankelijk is, voor zoveel mogelijk mensen. Het scheiden van content en stijl helpt bij het verkrijgen van de toegankelijkheidsverklaring en zorgt ervoor dat de hulpmiddelen van bijvoorbeeld slechtzienden en blinden goed functioneren. Op deze manier bereikt een website een breder publiek en worden geen onnodige nieuwe barrieres opgeworpen. 
-
-== Repository op Github
-
-Manon heeft haar eigen repository op Github, waar alle bestanden en de uitgebreide documentatie te vinden zijn. Het pakket kan worden gebuild en aangepast aan de specifieke situatie. Zo is er een uitgebreide catalogus opgenomen met componenten, variabelen en mogelijkheden, uitgeschreven om direct toegepast te worden in de eigen huisstijl. 
-
-https://github.com/minvws/nl-rdo-rijksoverheid-ui
 
 == Packages
 
