@@ -12,10 +12,10 @@ Download de packages naar je home directory. Installeer ze met apt install:
 sudo apt install ~/kat-*_all.deb
 ----
 
-Maak de admin aan voor OpenKAT met manage.py. Vul de gevraagde gegevens in; username, password en mailadres.
+Maak de admin aan voor OpenKAT. Vul de gevraagde gegevens in; username, password en mailadres.
 
 ----
-python manage.py createsuperuser
+sudo rocky-cli createsuperuser
 ----
 
 Maak een organisatie aan voor OpenKAT:
