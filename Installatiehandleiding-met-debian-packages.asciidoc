@@ -1,6 +1,6 @@
 = Installatie met debian packages [concept]
 
-OpenKAT is beschikbaar als debian packages. De installatie van OpenKAT op deze manier is geschikt voor in een testomgeving, niet voor productie. 
+OpenKAT komt beschikbaar als debian packages, maar is dat op dit moment nog niet (dd 2 juli 2022). De installatie van OpenKAT op deze manier is geschikt voor in een testomgeving, niet voor productie. 
 
 == apt install
 
