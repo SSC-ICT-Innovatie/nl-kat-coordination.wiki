@@ -43,9 +43,7 @@ De volgende volumes worden aangemaakt:
 
 == Debian packages
 
-De debian packages kunnen worden gedownload vanaf de GitHub pagina. Op dit moment staan ze bij de artifacts. Met de debian packages draai je alle componenten op een (1) host. 
-
- todo: aanvullen zodra het echt werkt
+De debian packages kunnen worden link:https://github.com/minvws/nl-kat-coordination/wiki/Installatiehandleiding-met-debian-packages[gedownload en geinstalleerd]. Met de debian packages draai je alle componenten op een (1) host. 
 
 == Voorbeeld infrastructuur
 
