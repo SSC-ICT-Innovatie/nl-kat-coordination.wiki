@@ -7,7 +7,7 @@ De frontend van OpenKAT maakt net als veel andere sites die zijn gebouwd tijdens
 
 Manon heeft haar eigen repository op Github, waar alle bestanden en de uitgebreide documentatie te vinden zijn. Het pakket kan worden gebuild en aangepast aan de specifieke situatie. Zo is er een uitgebreide catalogus opgenomen met componenten, variabelen en mogelijkheden, uitgeschreven om direct toegepast te worden in de eigen huisstijl. 
 
-https://github.com/minvws/nl-rdo-rijksoverheid-ui
+https://github.com/minvws/nl-rdo-manon (op korte termijn ook toegankelijk)
 
 == Scheiding van content en styles
 
