@@ -2,7 +2,7 @@
 :sectnums:
 :sectnumlevels: 3
 
-De gebruikershandleiding voor OpenKAT is bedoeld voor mensen die het systeem willen gebruiken om rapportages te maken. De belangrijkste concepten van OpenKAT zijn beschreven in de link:https://github.com/minvws/nl-kat-coordination/wiki/functioneel[functionele documentatie], die voor het bedienen van de gebruikersinterface door deze pagina's wordt aangevuld. 
+De gebruikershandleiding voor OpenKAT is bedoeld voor mensen die het systeem willen gebruiken om rapportages te maken. De belangrijkste concepten van OpenKAT zijn beschreven in de link:https://github.com/minvws/nl-kat-coordination/wiki/Functionele-documentatie[functionele documentatie], die voor het bedienen van de gebruikersinterface door deze pagina's wordt aangevuld. 
 
 De handleiding doorloopt de stappen in de front end van OpenKAT, laat zien hoe je met accounts kunt omgaan, hoe je rapportages opvraagt en hoe je op basis van het bestaande datamodel vragen kunt beantwoorden. OpenKAT is een systeem met veel configuratieopties. Geen installatie zal volledig hetzelfde zijn, dus deze handleiding richt zich op de hoofdlijn van het systeem. 
 
