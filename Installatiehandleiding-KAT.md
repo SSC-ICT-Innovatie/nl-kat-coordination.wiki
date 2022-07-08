@@ -7,7 +7,7 @@ Je hebt de volgende dingen nodig om  OpenKAT te installeren:
 
 - Een computer met een Linux-installatie. In dit document gebruiken we Ubuntu, maar op veel andere distributies werkt het op een vergelijkbare manier. Later voegen we ook instructies toe voor MacOS.
 - Docker. Als je dit nog niet hebt, installeer je dit eerst in hoofdstuk 2.
-- De GitHub-repository van Tim Abang: [https://github.com/minvws/nl-kat-coordination/](https://github.com/minvws/nl-kat-coordination/) 
+- De GitHub-repository van OpenKAT: [https://github.com/minvws/nl-kat-coordination/](https://github.com/minvws/nl-kat-coordination/) 
 - Een GitHub-account.
 - Een ssh-key op je computer en in je GitHub-account (zie 3.1).
 
