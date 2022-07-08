@@ -1,4 +1,4 @@
-= Functionele documentatie OpenKAT
+= Functionele documentatie OpenKATbussinesrules
 
 Deze documentatie hangt samen met link:Algemene-uitleg-OpenKAT-en-bijbehorende-figuren[de algemene informatiebrochure over OpenKAT]. Na een algemene uitleg en toelichting op de belangrijkste concepten worden de modules toegelicht. 
 
@@ -6,11 +6,11 @@ Deze documentatie hangt samen met link:Algemene-uitleg-OpenKAT-en-bijbehorende-f
 
 OpenKAT heeft als doel het monitoren, registreren en analyseren van de status van informatiesystemen. OpenKAT scant netwerken, analyseert kwetsbaarheden en maakt toegankelijke rapporteren. Het integreert de meest gebruikte netwerktools en scansoftware in een modulair framework, heeft toegang tot externe databases zoals shodan en combineert de informatie uit al deze bronnen in overzichtelijke rapportages. 
 
-Wat OpenKAT toevoegt aan de beschikbare security en monitoringstools is het vermogen om de output van verschillende bronnen te combineren ten behoeve van de analyse. Dankzij het objectgeorienteerde datamodel en de forensisch geborgde database bevat OpenKAT een compleet overzicht en een tijdlijn van de bewaakte systemen. Hiermee is de ontwikkeling door de tijd inzichtelijk te maken voor analyse en bewijsbaar voor audits en controles. 
+Wat OpenKAT toevoegt aan de beschikbare security en monitoringstools is het vermogen om de output van verschillende bronnen te combineren ten behoeve van de analyse. Dankzij het objectgeoriënteerde datamodel en de forensisch geborgde database bevat OpenKAT een compleet overzicht en een tijdlijn van de bewaakte systemen. Hiermee is de ontwikkeling door de tijd inzichtelijk te maken voor analyse en bewijsbaar voor audits en controles. 
 
-OpenKAT is de publiek beschikbare versie van KAT, de Kwetsbaarheden Analyse Tool van het Ministerie van Volksgezondheid, Welzijn en Sport (VWS). KAT ontstaan toen tijdens de coronapandemie een groot aantal systemen moest worden beveiligd. De kern van dit systeem wordt nu als OpenKAT publiek beschikbaar gemaakt, zodat het door iedereen kan worden gebruikt.
+OpenKAT is de publiek beschikbare versie van KAT, de Kwetsbaarheden Analyse Tool van het Ministerie van Volksgezondheid, Welzijn en Sport (VWS). KAT ontstond toen tijdens de coronapandemie een groot aantal systemen moest worden beveiligd. De kern van dit systeem wordt nu als OpenKAT publiek beschikbaar gemaakt, zodat het door iedereen kan worden gebruikt.
 
-OpenKAT is een framework waarmee je informatie kunt verzamelen, opslaan en over tijd kunt analyseren. OpenKAT is objectgeorienteerd en maakt gebruik van een configureer­baar datamodel. Alle informatie wordt vertaald in objecten, die worden opgeslagen in de database. Hierin zijn zowel de originele informatie als de objecten opgenomen. De analyse wordt gedaan op de database op basis van businessrules, waarbij veranderingen worden opgemerkt. OpenKAT levert bevindingen in een dashboard of via rapportagesoftware.
+OpenKAT is een framework waarmee je informatie kunt verzamelen, opslaan en over tijd kunt analyseren. OpenKAT is objectgeoriënteerd en maakt gebruik van een configureer­baar datamodel. Alle informatie wordt vertaald in objecten, die worden opgeslagen in de database. Hierin zijn zowel de originele informatie als de objecten opgenomen. De analyse wordt gedaan op de database op basis van business rules, waarbij veranderingen worden opgemerkt. OpenKAT levert bevindingen in een dashboard of via rapportagesoftware.
 
 De basisinstallatie van OpenKAT bevat een datamodel geba­seerd op netwerken en informatiesystemen, voortvloeiend uit de toepassing tijdens de vaccinatiecampagne. Het systeem beschikt over scan software om netwerken in kaart te brengen, te analyseren en erover te rapporteren. Hiervoor is het direct bruikbaar. De kracht van OpenKAT is dat het modulair en eenvoudig uit te breiden is. Dit kan op basis van het bestaande datamodel, aangevuld met bijvoorbeeld specifieke toepassingen zoals IoT of M2M communicatie. Het kan ook worden uitgebreid naar andere domeinen, bijvoorbeeld op het gebied van complian­ce, zolang er maar sprake is van een logische samenhang van informatie.
 
@@ -69,23 +69,23 @@ Bytes slaat alle originele informatie op inclusief de volledige metadata in onde
 
 === Analyse: Bits
 
-De objecten in de database kunnen worden geanalyseerd aan de hand van businessrules, die zijn opgenomen in Bits. Zo is een lijst met open poorten die bij een IP adres hoort in de ene situatie prima, maar leidt het in een andere situatie tot een bevinding. Een bevinding bij een bepaald object wordt ook als object in Octopoes opgeslagen, en kan leiden tot meer scans of andere acties. Bits zijn net als Boefjes en Whiskers modulair, aanpasbaar en eenvoudig toe te voegen. Een Bit kan leiden tot nieuwe bevindingen en kan meer Boefjes op pad sturen. Dat wil zeggen dat een bvinding op basis van een businessrule kan leiden tot aanvullende scans of acties vanuit OpenKAT.
+De objecten in de database kunnen worden geanalyseerd aan de hand van business rules, die zijn opgenomen in Bits. Zo is een lijst met open poorten die bij een IP adres hoort in de ene situatie prima, maar leidt het in een andere situatie tot een bevinding. Een bevinding bij een bepaald object wordt ook als object in Octopoes opgeslagen, en kan leiden tot meer scans of andere acties. Bits zijn net als Boefjes en Whiskers modulair, aanpasbaar en eenvoudig toe te voegen. Een Bit kan leiden tot nieuwe bevindingen en kan meer Boefjes op pad sturen. Dat wil zeggen dat een bevinding op basis van een business rule kan leiden tot aanvullende scans of acties vanuit OpenKAT.
 
 === Rapportages
 
 Rapportages kunnen op een paar manieren worden gemaakt. In de standaard installatie van OpenKAT zitten een aantal opties om rapportages te maken:
 
-* Bevindingenrapport met alle bevindingen op basis van de businessrules zoals:
+* Bevindingenrapport met alle bevindingen op basis van de business rules zoals:
 ** configuraties
 ** oude software
 ** ports
 ** ontbrekende headers
-** ssl problemen en certificaten
+** SSL problemen en certificaten
 ** SPF en mail configuratie
 * Specifieke rapportages:
 ** DNS rapportage
 ** Internet.nl (gedeeltelijk)
-** ssl report met certificaten
+** SSL report met certificaten
 * GraphQL
 ** Eenvoudige ingang voor zoekopdrachten
 
@@ -135,7 +135,7 @@ Het complete model dat bij OpenKAT beschikbaar is kan bekeken worden via de mode
 
 Ruwe data uit de boefjes wordt opgeslagen in Bytes, en nieuwe data leidt tot de toepassing van whiskers, de normalizers. Deze analyseren de ruwe data en halen de relevante objecten eruit. Een IPPort kan worden gevonden via de boefjes die de tools nmap of shodan inzetten en wordt op basis van de output van de normalizers opgenomen in Octopoes, de database met objecten.  
 
-Een object bestaat in een context en leidt op basis van het datamodel en de relevante bits, de businessrules die voor de analyse worden ingezet, tot nieuwe objecten. Zo wordt een nieuw object in octopoes geanalyseerd door de bits. Een IPPort met PortState open is in sommige gevallen iets positiefs (de website is bereikbaar), in andere gevallen is het negatief. Afhankelijk van de businessrules leidt een open poort tot een bevinding, die ook weer als object in octopoes wordt opgenomen. 
+Een object bestaat in een context en leidt op basis van het datamodel en de relevante bits, de business rules die voor de analyse worden ingezet, tot nieuwe objecten. Zo wordt een nieuw object in Octopoes geanalyseerd door de bits. Een IPPort met PortState open is in sommige gevallen iets positiefs (de website is bereikbaar), in andere gevallen is het negatief. Afhankelijk van de business rules leidt een open poort tot een bevinding, die ook weer als object in Octopoes wordt opgenomen. 
 
 Het voorbeeld van een IPPort object in Octopoes laat dit zien. Hier zijn het objecttype, de state, primary key en de relevante verwante objecten opgenomen, het object heeft zo de eigen context. Dit leidt wel tot de situatie dat wanneer het model wordt aangepast, het nodig kan zijn om de objecten opnieuw aan te maken op basis van de beschikbare informatie in Bytes.  
 
@@ -153,7 +153,7 @@ Het voorbeeld van een IPPort object in Octopoes laat dit zien. Hier zijn het obj
 
 Een nieuw object leidt via afleiding op basis van het datamodel tot andere objecten en via de bits tot bevindingen. Omdat objecten worden gemaakt op basis van de ruwe data is het mogelijk om deze data bij de introductie van nieuwe boefjes nogmaals te analyseren. Dan ontstaat de situatie dat er meer informatie uit de ruwe data gehaald kan worden dan tot dan toe het geval is. 
 
-Objecten hebben twee tijdlijnen: de eerste is gerelateerd aan de tijd van de observatie, dwz de ruwe data die in Bytes zit. De tweede tijdlijn is het moment waarop het object ontstaat en octopoes weet dat dit bestaat. Op dit moment ontstaan de bevindingen, en 'weet' degene die OpenKAT bedient dat de situatie zich heeft voorgedaan. Dit maakt het mogelijk om het feit zelf en het moment dat dit in de analyse duidelijk is te scheiden. Het is ook mogelijk om terug in de tijd te gaan: van wanneer tot wanneer bijvoorbeeld een bepaalde IPPort open stond is terug te halen. 
+Objecten hebben twee tijdlijnen: de eerste is gerelateerd aan de tijd van de observatie, dwz de ruwe data die in Bytes zit. De tweede tijdlijn is het moment waarop het object ontstaat en Octopoes weet dat dit bestaat. Op dit moment ontstaan de bevindingen, en 'weet' degene die OpenKAT bedient dat de situatie zich heeft voorgedaan. Dit maakt het mogelijk om het feit zelf en het moment dat dit in de analyse duidelijk is te scheiden. Het is ook mogelijk om terug in de tijd te gaan: van wanneer tot wanneer bijvoorbeeld een bepaalde IPPort open stond is terug te halen. 
 
 === Vrijwaringen 
 
@@ -172,7 +172,7 @@ Het L1 is voor het bepalen van restrisicos in een netwerk. Er zijn bijvoorbeeld 
 
 Een aanvullende toelichting is hier opgenomen: link:scanlevels[Toelichting scanlevels]
 
-Denkbaar maar nog niet geimplementeerd is een soort federated OpenKAT installatie waarbij organisaties voor die delen van het netwerk die met elkaar in contact komen en waar binnen de organisatie vrijwaringen voor bestaan de informatie op het niveau van Bytes uitwisselen. Indien er gebruik gemaakt wordt van hetzelfde datamodel is zo informatie uit te wisselen zonder dat OpenKAT op netwerkgedeeltes komt waar dat niet wenselijk is. 
+Denkbaar maar nog niet geïmplementeerd is een soort federated OpenKAT installatie waarbij organisaties voor die delen van het netwerk die met elkaar in contact komen en waar binnen de organisatie vrijwaringen voor bestaan de informatie op het niveau van Bytes uitwisselen. Indien er gebruik gemaakt wordt van hetzelfde datamodel is zo informatie uit te wisselen zonder dat OpenKAT op netwerkgedeeltes komt waar dat niet wenselijk is. 
 
 == Modules
 
@@ -205,7 +205,7 @@ boefje.py is de definitie van het boefje, met de positie in het datamodel, de bi
 De objecten die bij dit boefje horen zijn IPAddressV4, IPAddressV6, Finding, CVEFindingType. Dit boefje consumeert IP-adressen en produceert findings over de open poorten, aangevuld met de informatie over deze poorten.
 
 ....
-from octopoes.models.types import IPAddressV4, IPAddressV6, IPPort, Finding, CVEFindingType
+from Octopoes.models.types import IPAddressV4, IPAddressV6, IPPort, Finding, CVEFindingType
 
 from boefjes.models import Boefje, Normalizer
 
@@ -264,9 +264,9 @@ De normalizer importeert de informatie uit Bytes. Hier worden de objecten IPPort
 import json
 from typing import Iterator, Union
 
-from octopoes.models import OOI, Reference
-from octopoes.models.ooi.findings import CVEFindingType, Finding
-from octopoes.models.ooi.network import IPPort, Protocol, PortState
+from Octopoes.models import OOI, Reference
+from Octopoes.models.ooi.findings import CVEFindingType, Finding
+from Octopoes.models.ooi.network import IPPort, Protocol, PortState
 
 from job import NormalizerMeta
 
@@ -301,14 +301,14 @@ Het verzamelen van informatie in OpenKAT wordt aangestuurd door Mula, de schedul
 
 * Inzet boefjes op basis van nieuwe objecten in Octopoes, leidt tot input voor Bytes
 * Inzet normalizers op basis van nieuwe informatie in Bytes, leidt tot objecten
-* Bits (businessrules) werken als state machine op basis van nieuwe objecten, leidt tot objecten
+* Bits (business rules) werken als state machine op basis van nieuwe objecten, leidt tot objecten
 * Inzet boefjes op basis van tijd (herhaling van scans)
 
 Hiernaast is het mogelijk om vanuit de user interface direct een boefje af te vuren op een bepaald object. De scheduler geeft hieraan de hoogste prioriteit. De loadbalancing die de scheduler doet voorkomt dat er een enorme vloedgolf van scans over een systeem heen rolt als OpenKAT eenmaal een vrijwaring heeft. Prioriteit krijgt de handmatige invoer, daarna de boefjes op basis van nieuwe objecten en daarna de boefjes die worden ingezet om eerder gedane scans te herhalen. 
 
 Als er een hostname wordt ingevoerd in OpenKAT leidt dat via de inzet van een boefje en een DNS record tot een IP adress in Octopoes, waarop de scheduler voor de boefjes zoekt naar een passend boefje, gekoppeld aan de beschikbare vrijwaring. De inzet van het boefje voor shodan uit het voorbeeld leidt weer tot een overzicht met IPPorts, met de specifieke PortState en eventuele bevindingen. Op basis hiervan kunnen boefjes worden ingezet die nagaan welke services er draaien, welke softwareversie etc. 
 
-Nog niet geimplementeerd maar wel interessant is het scannen op basis van bevindingen, waarbij objecten die regelmatig tot nieuwe bevindingen leiden vaker worden gescand. Deze functionaliteit wordt relevanter als je grotere systemen gaat scannen en kan als een vorm van loadbalancing of 'mixed scanning' gebruikt worden. Hierbij wordt een algemeen overzicht van het systeem gemaakt, waarna specifieke scans worden ingezet. 
+Nog niet geïmplementeerd maar wel interessant is het scannen op basis van bevindingen, waarbij objecten die regelmatig tot nieuwe bevindingen leiden vaker worden gescand. Deze functionaliteit wordt relevanter als je grotere systemen gaat scannen en kan als een vorm van loadbalancing of 'mixed scanning' gebruikt worden. Hierbij wordt een algemeen overzicht van het systeem gemaakt, waarna specifieke scans worden ingezet. 
 
 De scheduler die de normalizer aanstuurt reageert op nieuwe bestanden in Bytes. Op basis hiervan worden normalizers ingezet die aansluiten bij het mime-type dat ze kunnen verwerken. Op dit moment zijn de normalizers in het boefje gedefinieerd, het is echter de bedoeling dit volledig los te koppelen. Afhankelijk van de output van de normalizer gaat de informatie naar Octopoes of wordt deze door andere normalizers verder bewerkt. Zo is de normalizer die een .zip bestand uitpakt een tussenstap op weg naar de inzet van andere normalizers, die uit de individuele bestanden weer objecten kunnen halen. 
 
@@ -324,7 +324,7 @@ Alle ruwe data uit OpenKAT wordt via een API opgeslagen in Bytes, gelabeld met e
 
 Op basis van de data en de metadata wordt een hash gemaakt, die bij een externe service van een timestamp wordt voorzien. Er wordt op dit moment gewerkt aan een onafhankelijke signing service voor de overheid, maar het is ook mogelijk om andere externe dienstverleners te gebruiken. Dit is een env variable van Bytes en kan per install gewijzigd worden. Zolang de partij die OpenKAT draait geen invloed heeft op de server die de timestamp geeft is er genoeg basis voor de borging. 
 
-De labelling van alle ruwe data aan de hand van mime-types maakt het herkenbaar voor de scheduler, die hiermee normalizers kan inzetten. De mime-types en normalizers zijn nu gekoppeld aan een boefje, zodat de herkenbaarheid eenvoudig is. Het is niet geimplementeerd, maar het idee is om dit volledig te scheiden en zo nog meer flexibiliteit in de datastroom te brengen. De verbinding tussen normalizer en boefje is nu hardcoded in het boefje, maar kan dan volledig via het mime-type verlopen. 
+De labelling van alle ruwe data aan de hand van mime-types maakt het herkenbaar voor de scheduler, die hiermee normalizers kan inzetten. De mime-types en normalizers zijn nu gekoppeld aan een boefje, zodat de herkenbaarheid eenvoudig is. Het is niet geïmplementeerd, maar het idee is om dit volledig te scheiden en zo nog meer flexibiliteit in de datastroom te brengen. De verbinding tussen normalizer en boefje is nu hardcoded in het boefje, maar kan dan volledig via het mime-type verlopen. 
 
 De repo met Bytes: https://github.com/minvws/nl-kat-bytes
 
@@ -332,14 +332,14 @@ De repo met Bytes: https://github.com/minvws/nl-kat-bytes
 
 Octopoes is een XTDB, een objectgeorienteerd databaseformaat dat aansluit op de object- en modelmatige werkwijze in OpenKAT. Het is de combinatie van het datamodel met alle objecten zoals hierboven beschreven. De Octopoes API zorgt voor alle communicatie met de database. 
 
-Elk object in Octopoes heeft zijn basis in observaties die zijn opgeslagen in Bytes of is hiervan afgeleid op basis van businessrules. Waar Bytes de eigenlijke informatie bevat is Octopoes een overzicht van objecten die hieruit zijn geselecteerd, en beperkt tot objecten die in het datamodel passen. Elk object in de database heeft een levensduur en een tijdstip van ontstaan, het is een 'bitemporal' database. Daarnaast is er informatie over de observatie die aan het object ten grondslag ligt. Via de API van Octopoes of via de front end is het mogelijk om bij een object alle bewijsstukken op te vragen. 
+Elk object in Octopoes heeft zijn basis in observaties die zijn opgeslagen in Bytes of is hiervan afgeleid op basis van business rules. Waar Bytes de eigenlijke informatie bevat is Octopoes een overzicht van objecten die hieruit zijn geselecteerd, en beperkt tot objecten die in het datamodel passen. Elk object in de database heeft een levensduur en een tijdstip van ontstaan, het is een 'bitemporal' database. Daarnaast is er informatie over de observatie die aan het object ten grondslag ligt. Via de API van Octopoes of via de front end is het mogelijk om bij een object alle bewijsstukken op te vragen. 
 
 Als het datamodel wordt aangepast is het mogelijk om Bytes opnieuw te raadplegen en de objecten aan te vullen. Zo is het ook mogelijk om nieuwe analyses te doen op oudere data, als bijvoorbeeld een nieuwe kwetsbaarheid aan het licht komt. 
 
-De repo met Octopoes: https://github.com/minvws/nl-kat-octopoes
+De repo met Octopoes: https://github.com/minvws/nl-kat-Octopoes
 
 De werking van Octopoes en de Octopoes API wordt hier nader toegelicht: 
-https://github.com/minvws/nl-kat-octopoes/blob/main/README.md
+https://github.com/minvws/nl-kat-Octopoes/blob/main/README.md
 
 Meer informatie over de XTDB: 
 https://docs.xtdb.com/concepts/what-is-xtdb/
@@ -351,9 +351,9 @@ https://system.com/graph
 
 == Analyse 
 
-OpenKAT kent voor de analyse van de verzamelde objecten een modulaire opbouw met businessrules. Deze zijn opgenomen in bits, die zelf beschrijven welke input ze nodig hebben. Zijn er nieuwe objecten die aan deze input voldoen dan worden de betreffende bits toegepast. Bits kunnen ook gebruik maken van een externe knowledge base, bijvoorbeeld een lijst met CVE's. Als deze lijst wijzigt worden de bits opnieuw toegepast. 
+OpenKAT kent voor de analyse van de verzamelde objecten een modulaire opbouw met business rules. Deze zijn opgenomen in bits, die zelf beschrijven welke input ze nodig hebben. Zijn er nieuwe objecten die aan deze input voldoen dan worden de betreffende bits toegepast. Bits kunnen ook gebruik maken van een externe knowledge base, bijvoorbeeld een lijst met CVE's. Als deze lijst wijzigt worden de bits opnieuw toegepast. 
 
-Bits draaien als state machine direct na het ontstaan van nieuwe objecten. Ze worden nu geladen bij het opstarten van de Octopoes API. Deze kijkt naar de objecten en matcht ze met de bits. Een nieuw object leidt tot een check op de lijst met bits. Nog niet geimplementeerd is een model waarin ook het toevoegen van bits dynamisch is, dus waarin tijdens het functioneren van OpenKAT bits kunnen worden toegevoegd. 
+Bits draaien als state machine direct na het ontstaan van nieuwe objecten. Ze worden nu geladen bij het opstarten van de Octopoes API. Deze kijkt naar de objecten en matcht ze met de bits. Een nieuw object leidt tot een check op de lijst met bits. Nog niet geïmplementeerd is een model waarin ook het toevoegen van bits dynamisch is, dus waarin tijdens het functioneren van OpenKAT bits kunnen worden toegevoegd. 
 
 Voor de ontwikkeling van een bit is kennis van het datamodel en de werkelijkheid achter het model nodig. Bij het analyseren van complexe vraagstukken geldt net als bij de toepassing van boefjes en normalizers het belang van het opknippen van het vraagstuk in kleinere stapjes, zodanig dat elk bitje een stukje analyseert. 
 
@@ -361,13 +361,13 @@ De structuur en opbouw van een bit wordt duidelijk aan de hand van een voorbeeld
 
 * __init.py__, een leeg bestand
 * bit.py, dat de structuur definieert
-* port_classification.py, dat de businessrules bevat
+* port_classification.py, dat de business rules bevat
 
-Bit.py geeft de structuur van de bit, met de input en de businessrules waartegen wordt getoetst. Een voorbeeld is hieronder opgenomen. De bit accepteert input die hoort bij de objecten IPPort en IPAddress. Vervolgens wordt de module port_classification aangeroepen, waar de businessrules in staan.
+Bit.py geeft de structuur van de bit, met de input en de business rules waartegen wordt getoetst. Een voorbeeld is hieronder opgenomen. De bit accepteert input die hoort bij de objecten IPPort en IPAddress. Vervolgens wordt de module port_classification aangeroepen, waar de business rules in staan.
 
 ....
 from bits.definitions import BitParameterDefinition, BitDefinition
-from octopoes.models.ooi.network import IPPort, IPAddress
+from Octopoes.models.ooi.network import IPPort, IPAddress
 
 BIT = BitDefinition(
     id="port-classification",
@@ -377,16 +377,16 @@ BIT = BitDefinition(
 )
 ....
 
-De businessrules zijn opgenomen in de module port_classification, in het bestand port_classification.py. Deze bit pakt het object IPPort en levert de objecten KATFindingType en Finding. De businessrules onderscheiden in dit geval drie typen poorten: de COMMON_TCP_PORTS die open mogen staan, SA_PORTS die voor beheersdoeleinden zijn en dicht horen te staan en DB_PORTS die op de aanwezigheid van bepaalde databases wijzen en dicht horen te staan. 
+De business rules zijn opgenomen in de module port_classification, in het bestand port_classification.py. Deze bit pakt het object IPPort en levert de objecten KATFindingType en Finding. De business rules onderscheiden in dit geval drie typen poorten: de COMMON_TCP_PORTS die open mogen staan, SA_PORTS die voor beheersdoeleinden zijn en dicht horen te staan en DB_PORTS die op de aanwezigheid van bepaalde databases wijzen en dicht horen te staan. 
 
 De specificatie voor een bit is ruim, maar beperkt door het datamodel. Boefjes halen extern informatie op, bits kijken alleen naar de objecten in Octopoes. Aan de hand van de analyse van de informatie kunnen vervolgens nieuwe objecten worden aangemaakt, zoals de KATFindingTypes die weer corresponderen met een reeks aan specifieke meldingen in OpenKAT. De lijst hiervoor is te vinden op YXZ LIJST TOEVOEGEN. 
 
 ....
 from typing import List, Iterator
 
-from octopoes.models import OOI
-from octopoes.models.ooi.findings import KATFindingType, Finding
-from octopoes.models.ooi.network import IPPort
+from Octopoes.models import OOI
+from Octopoes.models.ooi.findings import KATFindingType, Finding
+from Octopoes.models.ooi.network import IPPort
 
 COMMON_TCP_PORTS = [25, 53, 110, 143, 993, 995, 80, 443]
 SA_PORTS = [21, 22, 23, 3389, 5900]
@@ -431,9 +431,9 @@ Bits kunnen patronen herkennen en daaruit objecten afleiden. De Bit voor interne
 
 ....
 from bits.definitions import BitParameterDefinition, BitDefinition
-from octopoes.models.ooi.dns.zone import Hostname
-from octopoes.models.ooi.findings import Finding
-from octopoes.models.ooi.web import Website
+from Octopoes.models.ooi.dns.zone import Hostname
+from Octopoes.models.ooi.findings import Finding
+from Octopoes.models.ooi.web import Website
 
 BIT = BitDefinition(
     id="internet-nl",
@@ -452,7 +452,7 @@ BIT = BitDefinition(
 
 Een compleet overzicht van beschikbare bits is te vinden in de repo van Octopoes onder bits (directe link naar de develop branch): 
 
-https://github.com/minvws/nl-kat-octopoes/tree/main/bits
+https://github.com/minvws/nl-kat-Octopoes/tree/main/bits
 
 == Rapportage
 
