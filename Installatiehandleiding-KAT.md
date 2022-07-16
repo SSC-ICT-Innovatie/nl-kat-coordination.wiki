@@ -62,7 +62,7 @@ Nu kan de installatie van OpenKAT beginnen. Dit doen we via git,
 ### 4.1. Standaard installatie
 1. Kloon de repository met de volgende opdracht:
 ```console
-$ git clone git@github.com:minvws/nl-kat-coordination.git
+$ git clone https://github.com/minvws/nl-kat-coordination.git
 ```
 2. Ga naar de map die is aangemaakt:
 ```console
