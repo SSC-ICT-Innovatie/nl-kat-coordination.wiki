@@ -99,6 +99,8 @@ $ docker exec -it nl-kat-coordination_rocky_1 python3 /app/rocky/manage.py setup
   --password {admin_password} \
   --email {admin_email}
 ```
+By default a user named 'admin', with the password 'admin' should be available.
+
 *Optionele seed van de database met OOI-informatie*
 ```console
 $ docker exec -it nl-kat-coordination_rocky_1 python3 /app/rocky/manage.py loaddata OOI_database_seed.json
