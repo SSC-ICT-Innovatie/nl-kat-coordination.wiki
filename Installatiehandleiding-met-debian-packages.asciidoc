@@ -4,7 +4,7 @@ OpenKAT komt beschikbaar als debian packages, maar is dat op dit moment nog niet
 
 == apt install
 
-De debian packages zijn hier te vinden: https://kat.rdosecurity.nl/debian/
+De debian packages zijn binnenkort hier te vinden: https://kat.rdosecurity.nl/debian/
 
 Download de packages naar je home directory. Installeer ze met apt install: 
 
