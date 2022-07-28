@@ -53,6 +53,8 @@ Een voorbeeld hiervan is opgenomen in het onderstaande diagram. OpenKAT draait a
 
 Aan de achterkant kan een management interface worden toegevoegd, aangepast aan de situatie waarin OpenKAT wordt gebruikt. 
 
+Backups zijn met name relevant voor de ruwe data in Bytes en de userdata, eventueel voor de snelheid de objecten in Octopoes. Op basis van Bytes en de userdata is het systeem in principe opnieuw uit te rollen en te herstellen. 
+
 image::https://user-images.githubusercontent.com/76487016/176674372-a3fac68b-901c-4e35-b165-4e3171739b53.png[OpenKAT diagram]
 
 
