@@ -8,8 +8,6 @@ Je hebt de volgende dingen nodig om  OpenKAT te installeren:
 - Een computer met een Linux-installatie. In dit document gebruiken we Ubuntu, maar op veel andere distributies werkt het op een vergelijkbare manier. Later voegen we ook instructies toe voor MacOS.
 - Docker. Als je dit nog niet hebt, installeer je dit eerst in hoofdstuk 2.
 - De GitHub-repository van OpenKAT: [https://github.com/minvws/nl-kat-coordination/](https://github.com/minvws/nl-kat-coordination/) 
-- Een GitHub-account.
-- Een ssh-key op je computer en in je GitHub-account (zie 3.1).
 
 ## 2. Vóór de installatie
 OpenKAT wordt geïnstalleerd in Docker, en daarom moet Docker eerst worden geïnstalleerd. Doe dit volgens de instructies van je (Unix-)besturingssysteem. De instructies voor Ubuntu lees je hieronder. Op de [website van Docker](https://docs.docker.com/engine/install/) zie je installatie-instructies voor andere distributies.
@@ -21,6 +19,8 @@ Open een terminal naar keuze, zoals gnome-terminal op Ubuntu. (Uitleg over hoe t
 ```console
 $ sudo apt-get remove docker docker-engine docker.io containerd runc yarnpkg
 ```
+Als apt-get niet doorloopt vanwege missing packages, probeer het commando dan nogmaals zonder de naam waarover apt-get struikelde.
+
 2. Daarna installeer je enkele vereiste packages waarmee *apt* packages via HTTPS kan gebruiken:
 ```console
 $ sudo apt-get install apt-transport-https ca-certificates curl gnupg lsb-release
@@ -73,6 +73,8 @@ $ cd nl-kat-coordination
 $ make kat
 ```
 Andere opties zijn 'make clone' en 'make pull' om alleen te clonen, danwel de repositories te updaten. bovenstaand commando voert dit zelf ook uit.
+
+**LET OP:** Momenteel werkt de make kat instructie alleen voor de eerste gebruiker op een *nix systeem. Dit is een bekend probleem dat zsm opgelost zal worden. De huidige gebruiker dient gebruiker 1000 te zijn. Je kunt dit controleren door `id` uit te voeren. 
 
 **LET OP:** in sommige gevallen lukt dit niet omdat Docker je gebruikersnaam nog niet kent. Dit los je op met de volgende opdrachten, waarbij je voor $USER je gebruikersnaam invoert:
 ```console
