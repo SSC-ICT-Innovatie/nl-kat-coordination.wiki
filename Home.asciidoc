@@ -10,7 +10,7 @@ Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vin
 
 * link:Algemene-uitleg-OpenKAT-en-bijbehorende-figuren[Brochures en infografieken]
 
-== Changelogs
+== Versies en changelog
 
 De actuele versie van OpenKAT staat op https://github.com/minvws/nl-kat-coordination/[NL-KAT-Coordination]
 
