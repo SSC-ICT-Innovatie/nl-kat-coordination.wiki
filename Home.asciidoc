@@ -14,7 +14,7 @@ Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vin
 
 De actuele versie van OpenKAT staat op https://github.com/minvws/nl-kat-coordination/[NL-KAT-Coordination]
 
-De changelogs staan op de wiki. De actuele versie 1.10: https://github.com/minvws/nl-kat-coordination/wiki/Changelog-1.10[Changelog 1.10]
+De changelogs staan op de wiki. De actuele versie 1.10: https://github.com/minvws/nl-kat-coordination/releases/tag/v1.1.0[Changelog 1.10]
 
 == Installatie van OpenKAT
 
