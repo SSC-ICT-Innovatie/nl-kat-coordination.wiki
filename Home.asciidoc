@@ -32,6 +32,10 @@ De infrastructuur die een installatie oplevert wordt op hoofdlijnen hier beschre
 
 * link:Infrastructuur-en-voorbeeldinstallatie[Infrastructuur en voorbeeldinstallatie]
 
+Er wordt gewerkt aan pre-built docker images die direct uit te rollen zijn: 
+
+* https://github.com/dekkers/nl-kat-coordination/blob/container-image/docs/containers.md[Docker containers (work in progress)]
+
 == Gebruikershandleiding
 
 De bediening van OpenKAT is heel eenvoudig. Tegelijkertijd bevat de frontend talloze filteropties waar je mee aan de slag kunt om specifieke vragen te beantwoorden. De hoofdlijnen worden in de gebruikershandleiding uitgelegd. 
