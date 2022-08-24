@@ -2,6 +2,8 @@
 
 OpenKAT is een modulair framework om informatiesystemen te monitoren, registreren en analyseren. Deze installatiehandleiding bevat alle informatie die je nodig hebt om aan de slag te kunnen met OpenKAT. 
 
+Voor het realiseren van https://github.com/minvws/nl-kat-coordination/wiki/Infrastructuur-en-voorbeeldinstallatie[je eigen OpenKAT installatie zijn er meerdere opties beschikbaar]. Naast de installatie volgens deze handleiding zijn er docker images beschikbaar en wordt er gewerkt aan debian packages. 
+
 ## 1. Benodigdheden
 Je hebt de volgende dingen nodig om  OpenKAT te installeren: 
 
