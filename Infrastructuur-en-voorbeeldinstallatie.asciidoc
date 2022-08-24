@@ -2,9 +2,9 @@
 
 Als je OpenKAT wilt gaan gebruiken zijn er een aantal mogelijkheden. 
 
-* Er is een standaard build met dockers, die ook als ontwikkelomgeving wordt gebruikt. Deze is ook geschikt om 'te proeven' wat het pakket doet. 
+* Er is een standaard build met dockers, die ook als ontwikkelomgeving wordt gebruikt. Deze is ook geschikt om 'te proeven' wat het pakket doet. Er zijn ook https://github.com/dekkers/nl-kat-coordination/blob/container-image/docs/containers.md[pre-built docker images] beschikbaar, op dit moment nog als work-in-progress.
 
-* Debian packages zijn beschikbaar indien je hier gebruik van wilt maken. 
+* https://github.com/minvws/nl-kat-coordination/wiki/Installatiehandleiding-met-debian-packages[Debian packages] zijn binnenkort beschikbaar. 
 
 * Een productieomgeving kent veel variabelen. Daarom hebben we een algemene voorbeeldomgeving opgenomen gebaseerd op de eigen ervaringen. 
 
