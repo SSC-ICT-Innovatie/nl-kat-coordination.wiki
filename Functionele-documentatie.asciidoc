@@ -1,4 +1,4 @@
-= Functionele documentatie OpenKATbussinesrules
+= Functionele documentatie
 
 Deze documentatie hangt samen met link:Algemene-uitleg-OpenKAT-en-bijbehorende-figuren[de algemene informatiebrochure over OpenKAT]. Na een algemene uitleg en toelichting op de belangrijkste concepten worden de modules toegelicht. 
 
