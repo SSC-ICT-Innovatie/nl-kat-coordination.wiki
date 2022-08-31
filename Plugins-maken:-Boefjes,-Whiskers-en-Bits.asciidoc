@@ -9,7 +9,6 @@ Deze handleiding overlapt deels met de functionele documentatie, die hier te vin
 
 link:functioneel[Functionele documentatie]
 
-TODO: templates maken voor Boefjes, Whiskers en Bits. 
 
 === Welke soorten plugins zijn er?
 
