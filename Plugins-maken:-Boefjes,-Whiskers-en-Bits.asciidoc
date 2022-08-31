@@ -12,7 +12,7 @@ link:functioneel[Functionele documentatie]
 
 === Welke soorten plugins zijn er?
 
-Er zijn drie soorten, die door OpenKAT worden ingezet om informatie te verzamelen, in objecten voor het datamodel te vertalen en vervolgens te analysen. 
+Er zijn drie soorten, die door OpenKAT worden ingezet om informatie te verzamelen, in objecten voor het datamodel te vertalen en vervolgens te analysen. Boefjes verzamelen feiten, Whiskers structureren de informatie voor het datamodel en Bits bepalen wat je ervan wilt vinden; het zijn de businessrules. 
 
 * Boefjes:
 ** verzamelen informatie, bijvoorbeeld door het aanroepen van een externe scantool als nmap of door een database zoals shodan te gebruiken. 
