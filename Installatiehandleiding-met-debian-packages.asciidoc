@@ -45,7 +45,7 @@ Kopieer de waarde van `BYTES_PASSWORD` in `/etc/kat/bytes.conf` naar de variabel
 
 Er is een dirty oneliner beschikbaar die dit voor je doet:
 ----
-sed -i "s/BYTES_PASSWORD= *\$/BYTES_PASSWORD=$(cat /etc/kat/bytes.conf | grep BYTES_PASSWORD | awk -F'=' '{ print $2 }')/" /etc/kat/*.conf
+sed -i "s/BYTES_PASSWORD= *\$/BYTES_PASSWORD=$(grep BYTES_PASSWORD /etc/kat/bytes.conf | awk -F'=' '{ print $2 }')/" /etc/kat/*.conf
 ----
 Herstart daarna alle componenten van OpenKAT:
 ----
