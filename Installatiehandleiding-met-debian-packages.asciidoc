@@ -24,7 +24,7 @@ sudo rocky-cli createsuperuser
 Maak een organisatie aan voor OpenKAT:
 
 ----
-rocky-cli setup_dev_organization --username <username>
+rocky-cli setup_dev_account
 ----
 
 == XTDB installeren
@@ -33,28 +33,6 @@ Installeer de xtdb met het setup script uit de directory kat-octopoes:
 
 ----
 /usr/share/kat-octopoes/scripts/setup-xtdb.sh
-----
-
-== Configureer SSL op testomgeving
-
-Om rocky te draaien moet ssl geconfigureerd worden. Dit is geschikt om een lokale testomgeving in te richten en niet aan te raden voor productie. 
-
-----
-openssl req -x509 -newkey rsa:4096 -keyout /etc/nginx/key.pem -out /etc/nginx/cert.pem -sha256 -days 365 -nodes -subj '/CN=rocky.local'
-----
-
-Vervang in `/etc/nginx/sites-enabled/kat-rocky` de variabele `listen 8000` door `listen 8000 ssl`. 
-
-Voeg het volgende toe aan de host:
-
-----
-ssl_certificate /etc/nginx/cert.pem;
-ssl_certificate_key /etc/nginx/key.pem;
-----
-
-Restart nginx:
-----
-systemctl restart nginx
 ----
 
 == Configureer bytes credentials
