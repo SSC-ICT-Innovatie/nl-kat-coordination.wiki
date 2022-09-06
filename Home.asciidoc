@@ -12,7 +12,7 @@ Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vin
 
 == Is er ook een TL;DR? 
 
-Zeker! Voor iedereen met belangstelling voor OpenKAT en weinig tijd is er link:https://github.com/minvws/nl-kat-coordination/files/9497295/OpenKAT.handout.pdf[een handout met de belangrijkste informatie]. 
+Zeker! Voor iedereen met belangstelling voor OpenKAT is er link:https://github.com/minvws/nl-kat-coordination/files/9497295/OpenKAT.handout.pdf[een handout met de belangrijkste informatie]. 
 
 
 
