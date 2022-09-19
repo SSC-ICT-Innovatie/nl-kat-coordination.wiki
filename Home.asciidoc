@@ -56,11 +56,11 @@ Het overzicht met boefjes die in de standaard installatie zijn opgenomen is te v
 
 == Zelf plugins toevoegen
 
-In 'My First Boefje' wordt beschreven hoe nieuwe boefjes gemaakt kunnen worden.
+In het document 'Plugins maken: Boefjes, Whiskers en Bits' wordt uitgelegd hoe deze verschillende soorten plugins werken en hoe je ze zelf kunt maken. 
+
+'My First Boefje' is een vergelijkbaar document, in het Engels.
 
 * link:My-first-Boefje[My First Boefje]
-
-In het document 'Plugins maken: Boefjes, Whiskers en Bits' wordt uitgelegd hoe deze verschillende soorten plugins werken en hoe je ze zelf kunt maken. 
 
 * https://github.com/minvws/nl-kat-coordination/wiki/Plugins-maken:-Boefjes,-Whiskers-en-Bits[Zelf plugins maken]
 
