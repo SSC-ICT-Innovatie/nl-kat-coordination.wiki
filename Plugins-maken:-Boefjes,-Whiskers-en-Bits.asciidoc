@@ -1,7 +1,7 @@
 
 == Plugins voor OpenKAT: boefjes, whiskers en bits (rough version)
 
-OpenKAT is modulair en kan eenvoudig worden uitgebreid. Deze handleiding geeft een eerste aanzet voor de ontwikkeling van nieuwe plugins. OpenKAT komt met een KATalogus met boefjes, die via de front end van het systeem in te zien zijn. 
+OpenKAT is modulair en kan eenvoudig worden uitgebreid. Deze handleiding geeft een eerste aanzet voor de ontwikkeling van nieuwe plugins. OpenKAT komt met een KATalogus met boefjes, die via de front end van het systeem in te zien zijn. Uitgangspunt is dat alle informatie in de kleinste eenheid wordt verwerkt en opgeslagen, wat het modulaire karakter van OpenKAT waarborgt. 
 
 Deze handleiding legt uit hoe de plugins werken en hoe ze worden gemaakt, en geeft een overzicht van welke plugins er al zijn. 
 
@@ -9,13 +9,12 @@ Deze handleiding overlapt deels met de functionele documentatie, die hier te vin
 
 link:functioneel[Functionele documentatie]
 
-
 === Welke soorten plugins zijn er?
 
-Er zijn drie soorten, die door OpenKAT worden ingezet om informatie te verzamelen, in objecten voor het datamodel te vertalen en vervolgens te analysen. Boefjes verzamelen feiten, Whiskers structureren de informatie voor het datamodel en Bits bepalen wat je ervan wilt vinden; het zijn de businessrules. 
+Er zijn drie soorten, die door OpenKAT worden ingezet om informatie te verzamelen, in objecten voor het datamodel te vertalen en vervolgens te analysen. Boefjes verzamelen feiten, Whiskers structureren de informatie voor het datamodel en Bits bepalen wat je ervan wilt vinden; het zijn de businessrules. Elke actie wordt in zo klein mogelijke stukken geknipt. 
 
 * Boefjes:
-** verzamelen informatie, bijvoorbeeld door het aanroepen van een externe scantool als nmap of door een database zoals shodan te gebruiken. 
+** verzamelen feitelijke informatie, bijvoorbeeld door het aanroepen van een externe scantool als nmap of door een database zoals shodan te gebruiken. 
 ** link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes[Overzicht boefjes]
 * Whiskers: 
 ** analyseren de informatie en maken er objecten van voor het datamodel in Octopoes
@@ -33,6 +32,23 @@ Een hostname die als object aan OpenKAT wordt gegeven, wordt door de bijpassende
 De scan wordt gedaan door de boefjes, alle informatie wordt door whiskers genormaliseerd en in objecten omgezet. Deze objecten leiden weer tot de inzet van nieuwe boefjes, die op zoek gaan naar aanpalende objecten in het datamodel. Zo is OpenKAT een soort sneeuwbal die aan de hand van het datamodel door het netwerk rolt. De logische verbanden tussen objecten wijzen de weg en OpenKAT zoekt steeds nieuwe boefjes uit tot het model compleet is. 
 
 De nieuwe objecten in het datamodel worden beoordeeld door Bits, de businessrules. Dit levert bevindingen op, die als objecten worden toegevoegd. Zo hoort bij de hostname een dns configuratie, die aan bepaalde eisen moet voldoen. Er is bijvoorbeeld wel of niet sprake van DNSSEC of er zijn bepaalde configuratiefouten gemaakt. De Bits die hierover gaan voegen de bevindingen toe als objecten in Octopoes. 
+
+=== Waar beginnen? 
+
+De eerste vraag is: 'welke kwetsbaarheid wil ik aanwijzen en welke informatie heb ik daarvoor nodig?'. Als je dit weet zijn er een aantal opties: 
+
+. de informatie is al aanwezig in het datamodel -> maak een businessrule (bit)
+. de informatie is aanwezig in de output van een bestaand boefje -> maak een normalizer (whiskers) 
+. de informatie is nog niet beschikbaar -> maak een boefje, pas het datamodel aan en maak een normalizer
+
+Er zijn een paar uitgangspunten: 
+
+. Wil je feitelijke informatie toevoegen, gebruik een Boefje. 
+. Wil je een mening of analyse toevoegen, gebruik een Bit
+
+OpenKAT gaat er vanuit dat je alle informatie in zo klein mogelijke eenheden verzamelt en verwerkt, zodat deze ook weer kunnen bijdragen aan andere combinaties en resultaten. Zo behoud je het modulaire karakter van het pakket. 
+
+Om een bevinding te maken over een CVE bij een software versie heb je een string aan objecten: het aantreffen van de software, de versie, de CVE. Die combinatie leidt dan tot het object van de bevinding. 
 
 === Hoe werken Boefjes? (met template en voorbeelden)
 
