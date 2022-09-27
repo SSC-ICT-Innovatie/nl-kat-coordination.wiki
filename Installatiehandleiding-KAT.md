@@ -33,10 +33,11 @@ De packages worden gecontroleerd en waar nodig bijgewerkt. Als er een installati
 $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 $ echo  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
-4. Update je packages en installeer de nieuwste versie van Docker met de volgende twee opdrachten: 
+4. Update je packages en installeer de nieuwste versie van Docker met de volgende opdrachten: 
 ```console
 $ sudo apt-get update
 $ sudo apt-get install docker-ce docker-ce-cli containerd.io
+$ sudo usermod -aG docker ${USER}
 ```
 Bij de vraag of je door wilt gaan met de installatie typ je weer 'Y' en druk je op enter. 
 
