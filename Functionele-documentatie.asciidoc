@@ -456,5 +456,5 @@ https://github.com/minvws/nl-kat-Octopoes/tree/main/bits
 
 == Rapportage
 
-OpenKAT biedt een front end met rapportagemogelijkheden. De inhoud hiervan is work in progress. 
+OpenKAT biedt een front end met rapportagemogelijkheden. De gedane tests en bevindingen kunnen worden weergegeven en er is een eenvoudige download optie voor een PDF met een bevindingenrapport.
 
