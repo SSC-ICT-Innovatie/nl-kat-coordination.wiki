@@ -115,7 +115,7 @@ $ docker exec -it nl-kat-coordination_rocky_1 python3 /app/rocky/manage.py loadd
 $ pip install -e nl-kat-coordination-octopoes-core
 ```
 
-## 6. Updates
+## 5. Updates
 Een bestaande installatie updaten kan met het nieuwe make update. 
 
 Ga naar de map waarin openkat staat:
@@ -127,7 +127,7 @@ $ cd nl-kat-coordination
 $ make update
 ```
 
-Vervolgens maak je een nieuwe superuser aan voor de nieuwe versie. De oude superuser kun je na de update verwijderen. Dit is niet mooi en wordt in een volgende versie aangepast. 
+Vervolgens maak je een nieuwe superuser aan voor de nieuwe versie. De oude superuser kun je na de update verwijderen. Dit is niet mooi, maar heeft als voordeel dat je databases overeind blijven. Controleer of je overal op de meest recente versie zit, vooral Rocky blijft nog wel eens hangen ivm met yarn.lock. 
 
 ## 6. Hardening
 Als je OpenKAT in een productieomgeving wilt gebruiken, gebruik dan de settings voor de hardening van de default setup: 
