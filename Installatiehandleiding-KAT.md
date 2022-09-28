@@ -114,11 +114,26 @@ $ docker exec -it nl-kat-coordination_rocky_1 python3 /app/rocky/manage.py loadd
 ```console
 $ pip install -e nl-kat-coordination-octopoes-core
 ```
-## 5. Hardening
+
+## 6. Updates
+Een bestaande installatie updaten kan met het nieuwe make update. 
+
+Ga naar de map waarin openkat staat:
+```console
+$ cd nl-kat-coordination
+```
+
+```console
+$ make update
+```
+
+Vervolgens maak je een nieuwe superuser aan voor de nieuwe versie. De oude superuser kun je na de update verwijderen. Dit is niet mooi en wordt in een volgende versie aangepast. 
+
+## 6. Hardening
 Als je OpenKAT in een productieomgeving wilt gebruiken, gebruik dan de settings voor de hardening van de default setup: 
 
 [Hardening settings](https://github.com/minvws/nl-kat-coordination/wiki/Installatiehandleiding:-hardening)
 
-## 6. Tot slot
+## 7. Tot slot
 Wanneer de installatie voltooid is, kun je aan de slag met OpenKAT. Hiervoor kun je het beste beginnen bij de [Gebruikershandleiding OpenKAT](https://github.com/minvws/nl-kat-coordination/wiki/Gebruikershandleiding-OpenKAT) op de wiki. 
 
