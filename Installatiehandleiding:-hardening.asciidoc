@@ -39,7 +39,7 @@ Rocky verwacht een reverse proxy die TLS kan afhandelen. Dit is een goede plek o
 | no-referrer
 
 | Clear-Site-Data
-| "cache","cookies","storage"
+| "cache","cookies","storage" (Optioneel bij reverse NGINX proxies, "cookies" weglaten)
 
 | Cross-Origin-Embedder-Policy (COEP)
 | require-corp
