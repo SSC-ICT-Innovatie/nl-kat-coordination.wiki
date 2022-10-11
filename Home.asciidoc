@@ -14,6 +14,11 @@ Meer informatie over de concepten die aan OpenKAT ten grondslag liggen is te vin
 
 Zeker! Voor iedereen met belangstelling voor OpenKAT is er link:https://github.com/minvws/nl-kat-coordination/files/9497295/OpenKAT.handout.pdf[een handout met de belangrijkste informatie]. 
 
+== Everything is in Dutch, help!
+
+Most of the high level documentation is oriented at Dutch policy makers, but we know the world is larger than just the Netherlands. Most of the docs included in the sourcecode and the repos are already in English. Work on a full translation is ongoing.  
+
+For those who want to understand the basic concept of OpenKAT, link:https://github.com/minvws/nl-kat-coordination/files/9754453/OpenKAT.handout_ENG.pdf[the TL;DR is also available in the English language.] 
 
 
 == Versies en changelog
