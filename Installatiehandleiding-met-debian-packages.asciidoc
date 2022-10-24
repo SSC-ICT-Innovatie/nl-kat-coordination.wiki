@@ -180,6 +180,11 @@ And update the `QUEUE_URI` setting to the same value for the following files:
  * `/etc/kat/boefjes.conf`
  * `/etc/kat/octopoes.conf`
 
+Or use this command to do it for you:
+```bash
+sed -i "s|QUEUE_URI= *\$|QUEUE_URI=amqp://kat:${rabbitmq_pass}@localhost:5672/kat|" /etc/kat/*.conf
+```
+
 
 == Configure Bytes credentials
 
