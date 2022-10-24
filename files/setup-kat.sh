@@ -7,6 +7,28 @@ XTDB_DATA_DIR=/var/lib/xtdb
 
 apt install -y default-jre-headless wget postgresql rabbitmq-server
 
+echo "Securing RabbitMQ"
+systemctl stop rabbitmq-server
+epmd -kill
+
+cat > /etc/rabbitmq/rabbitmq-env.conf << EOF
+export ERL_EPMD_ADDRESS=127.0.0.1
+EOF
+
+cat > /etc/rabbitmq/rabbitmq.conf << EOF
+listeners.tcp.local = 127.0.0.1:5672
+EOF
+
+cat > /etc/rabbitmq/advanced.config << EOF
+[
+    {kernel,[
+        {inet_dist_use_interface,{127,0,0,1}}
+    ]}
+].
+EOF
+
+systemctl start rabbitmq-server
+
 echo -e "Setting up rocky\n"
 db_out=$(sudo -u postgres psql --tuples-only -P format=unaligned -c "SELECT datname FROM pg_database WHERE datname='rocky_db';")
 if [ -n "$db_out" -a -z "$(grep ROCKY_DB_PASSWORD /etc/kat/rocky.conf | awk -F'=' '{ print $2}')" ]; then
