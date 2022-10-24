@@ -173,7 +173,7 @@ SCHEDULER_RABBITMQ_DSN=amqp://kat:<the password>@localhost:5672/kat
 SCHEDULER_DSP_BROKER_URL=amqp://kat:<the password>@localhost:5672/kat
 ```
 
-And update the `QUEUE_URI`setting to the same value for the following files:
+And update the `QUEUE_URI` setting to the same value for the following files:
 
  * `/etc/kat/rocky.conf`
  * `/etc/kat/bytes.conf`
