@@ -105,40 +105,38 @@ if [ ! -d ${XTDB_DATA_DIR} ]; then
     chmod 750 ${XTDB_DATA_DIR}
 fi
 
-if [ ! -f /etc/xtdb/xtdb_default.json ]; then
-    cat > /etc/xtdb/xtdb_default.json << EOF
+if [ ! -f /etc/xtdb/xtdb_default.edn ]; then
+    cat > /etc/xtdb/xtdb_default.edn << EOF
 {
-    "xtdb.http-server/server": {
-        "jetty-opts": {
-            "host": "localhost"
-        },
-        "port": 3000
-    },
-    "xtdb.rocksdb/block-cache": {
-        "xtdb/module": "xtdb.rocksdb/->lru-block-cache",
-        "cache-size": 134217728
-    },
-    "xtdb/tx-log": {
-        "kv-store": {
-        "xtdb/module": "xtdb.rocksdb/->kv-store",
-        "block-cache": "xtdb.rocksdb/block-cache",
-        "db-dir": "${XTDB_DATA_DIR}/default_tx-log"
-        }
-    },
-    "xtdb/document-store": {
-        "kv-store": {
-        "xtdb/module": "xtdb.rocksdb/->kv-store",
-        "block-cache": "xtdb.rocksdb/block-cache",
-        "db-dir": "${XTDB_DATA_DIR}/default_documents"
-        }
-    },
-    "xtdb/index-store": {
-        "kv-store": {
-        "xtdb/module": "xtdb.rocksdb/->kv-store",
-        "block-cache": "xtdb.rocksdb/block-cache",
-        "db-dir": "${XTDB_DATA_DIR}/default_indexes"
-        }
+  :xtdb.http-server/server {
+    :port 3000
+    :jetty-opts {:host "127.0.0.1"}
+  }
+  :xtdb.rocksdb/block-cache {
+    :xtdb/module xtdb.rocksdb/->lru-block-cache
+    :cache-size 536870912
+  }
+  :xtdb/tx-log {
+    :kv-store {
+      :xtdb/module xtdb.rocksdb/->kv-store
+      :block-cache :xtdb.rocksdb/block-cache
+      :db-dir "${XTDB_DATA_DIR}/default_tx-log"
     }
+  }
+  :xtdb/document-store {
+    :kv-store {
+      :xtdb/module xtdb.rocksdb/->kv-store
+      :block-cache :xtdb.rocksdb/block-cache
+      :db-dir "${XTDB_DATA_DIR}/default_documents"
+    }
+  }
+  :xtdb/index-store {
+    :kv-store {
+      :xtdb/module xtdb.rocksdb/->kv-store
+      :block-cache :xtdb.rocksdb/block-cache
+      :db-dir "${XTDB_DATA_DIR}/default_indexes"
+    }
+  }
 }
 
 EOF
@@ -159,7 +157,7 @@ User=xtdb
 Group=xtdb
 WorkingDirectory=/opt/xtdb
 Environment="MALLOC_ARENA_MAX=2"
-ExecStart=/usr/bin/java -jar /opt/xtdb/xtdb-standalone-rocksdb.jar -f /etc/xtdb/xtdb_%i.json
+ExecStart=/usr/bin/java -jar /opt/xtdb/xtdb-standalone-rocksdb.jar -f /etc/xtdb/xtdb_%i.edn
 
 [Install]
 WantedBy=multi-user.target
