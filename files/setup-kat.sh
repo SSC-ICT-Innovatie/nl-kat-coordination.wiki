@@ -142,8 +142,8 @@ if [ ! -f /etc/xtdb/xtdb_default.edn ]; then
 
 EOF
 
-    chown xtdb:xtdb /etc/xtdb/xtdb_default.json
-    chmod 640 /etc/xtdb/xtdb_default.json
+    chown xtdb:xtdb /etc/xtdb/xtdb_default.edn
+    chmod 640 /etc/xtdb/xtdb_default.edn
 fi
 
 if [ ! -f /usr/lib/systemd/system/xtdb@.service ]; then
