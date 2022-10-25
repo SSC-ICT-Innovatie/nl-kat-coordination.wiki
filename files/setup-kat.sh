@@ -5,7 +5,7 @@ XTDB_DATA_DIR=/var/lib/xtdb
 
 /usr/sbin/adduser --system --home /opt/xtdb --no-create-home --group xtdb
 
-apt install -y default-jre-headless wget postgresql rabbitmq-server
+apt install -y default-jre-headless wget postgresql rabbitmq-server sudo
 
 echo "Securing RabbitMQ"
 systemctl stop rabbitmq-server
