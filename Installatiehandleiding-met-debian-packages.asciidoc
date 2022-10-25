@@ -4,7 +4,7 @@ OpenKAT has Debian packages available. This allows you to keep your installation
 
 There is a script available that will do all the steps described in this guide for you. You can find it link:files/setup-kat.sh[here].
 
-== Prerequisites 
+== Prerequisites
 The following package(s) are required before continuing the KAT installation procedure.
 
 * sudo
@@ -40,7 +40,7 @@ To configure rocky to use this password, open `/etc/kat/rocky.conf` and fill in 
 Create the database and user for Rocky in Postgres:
 ```bash
 sudo -u postgres createdb rocky_db
-sudo -u postgres createuser -U rocky -P
+sudo -u postgres createuser rocky -P
 sudo -u postgres psql -c 'GRANT ALL ON DATABASE rocky_db TO rocky;'
 ```
 
@@ -64,7 +64,7 @@ KATALOGUS_DB_URI=postgresql://katalogus:${db_pass}@localhost/katalogus_db
 Create a new database and user for KAT-alogus:
 ```bash
 sudo -u postgres createdb katalogus_db
-sudo -u postgres createuser -U katalogus -P
+sudo -u postgres createuser katalogus -P
 sudo -u postgres psql -c 'GRANT ALL ON DATABASE katalogus_db TO katalogus;'
 ```
 
@@ -83,7 +83,7 @@ BYTES_DB_URI=postgresql://bytes:${db_pass}@localhost/bytes_db
 Create a new database and user for Bytes:
 ```bash
 sudo -u postgres createdb bytes_db
-sudo -u postgres createuser -U bytes -P
+sudo -u postgres createuser bytes -P
 sudo -u postgres psql -c 'GRANT ALL ON DATABASE bytes_db TO bytes;'
 ```
 
