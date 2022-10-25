@@ -4,12 +4,18 @@ OpenKAT has Debian packages available. This allows you to keep your installation
 
 There is a script available that will do all the steps described in this guide for you. You can find it link:files/setup-kat.sh[here].
 
+== Prerequisites 
+The following package(s) are required before continuing the KAT installation procedure.
+
+* sudo
+
 == Downloading and installing
 
 Download the packages for all the components of KAT from here: <PACKAGES URL>
 
 After downloading they can be installed as follows:
 ```bash
+tar zcxf kat-debian-packages.tar.gz -C /opt && cd /opt/kat-debian-packages
 apt install --no-install-recommends ./kat-*_all.deb
 ```
 
@@ -26,7 +32,7 @@ apt install postgresql
 
 Generate a secure password for the Rocky database user, as an example we'll use /dev/urandom:
 ```bash
-tr -dc A-Za-z0-9 < /dev/urandom | head -c 20
+echo `tr -dc A-Za-z0-9 < /dev/urandom | head -c 20`
 ```
 
 To configure rocky to use this password, open `/etc/kat/rocky.conf` and fill in this password for `ROCKY_DB_PASSWORD`.
