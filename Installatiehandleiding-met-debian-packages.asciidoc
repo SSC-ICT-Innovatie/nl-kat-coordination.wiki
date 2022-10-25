@@ -135,6 +135,7 @@ sudo apt install rabbitmq-server
 By default RabbitMQ will listen on all interfaces. For a single node setup this is not what we want. To prevent RabbitMQ from being accessed from the internet add the following lines to `/etc/rabbitmq/rabbitmq-env.conf`:
 ```bash
 export ERL_EPMD_ADDRESS=127.0.0.1
+export NODENAME=rabbit@localhost
 ```
 
 Stop RabbitMQ and epmd:

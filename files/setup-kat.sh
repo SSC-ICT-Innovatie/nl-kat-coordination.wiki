@@ -13,6 +13,7 @@ epmd -kill
 
 cat > /etc/rabbitmq/rabbitmq-env.conf << EOF
 export ERL_EPMD_ADDRESS=127.0.0.1
+export NODENAME=rabbit@localhost
 EOF
 
 cat > /etc/rabbitmq/rabbitmq.conf << EOF
