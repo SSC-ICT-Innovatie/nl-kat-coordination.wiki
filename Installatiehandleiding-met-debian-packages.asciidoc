@@ -2,13 +2,6 @@
 
 OpenKAT has Debian packages available. This allows you to keep your installation up-to-date using apt. An installation of KAT can be done on a single machine or spread out on several machines for a high availability setup. This first guide will take you through the steps for installing it on a single machine. This installation will not yet be suitable for production use. To configure a KAT environment for production, please go to the link:<INSERT URL>[KAT configuration guide]
 
-There is a script available that will do all the steps described in this guide for you. You can find it link:files/setup-kat.sh[here].
-
-== Prerequisites
-The following package(s) are required before continuing the KAT installation procedure.
-
-* sudo
-
 == Downloading and installing
 
 Download the packages for all the components of KAT from here: <PACKAGES URL>
@@ -18,6 +11,13 @@ After downloading they can be installed as follows:
 tar zcxf kat-debian-packages.tar.gz -C /opt && cd /opt/kat-debian-packages
 apt install --no-install-recommends ./kat-*_all.deb
 ```
+
+There is a script available that will do the rest of the steps described in this guide for you. You can find it link:files/setup-kat.sh[here].
+
+== Prerequisites
+The following package(s) are required before continuing the KAT installation procedure.
+
+* sudo
 
 == Set up the databases
 
