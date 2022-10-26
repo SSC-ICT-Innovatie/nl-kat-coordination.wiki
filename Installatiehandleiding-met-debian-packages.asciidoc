@@ -58,7 +58,7 @@ Generate a unique secure password for the KAT-alogus database user. You can use 
 
 Insert this password into the connection string for the KAT-alogus DB in `/etc/kat/boefjes.conf`. For example:
 ```bash
-KATALOGUS_DB_URI=postgresql://katalogus:${db_pass}@localhost/katalogus_db
+KATALOGUS_DB_URI=postgresql://katalogus:<password>@localhost/katalogus_db
 ```
 
 Create a new database and user for KAT-alogus:
@@ -78,7 +78,7 @@ sudo -u kat update-katalogus-db
 Generate a unique password for the Bytes database user. Insert it into the connection string for the Bytes database.
 Insert this password into the connection string for the Bytes DB in `/etc/kat/bytes.conf`. For example:
 ```bash
-BYTES_DB_URI=postgresql://bytes:${db_pass}@localhost/bytes_db
+BYTES_DB_URI=postgresql://bytes:<password>@localhost/bytes_db
 ```
 
 Create a new database and user for Bytes:
@@ -163,7 +163,7 @@ Now start RabbitMQ again with `systemctl start rabbitmq-server` and check if it 
 
 === Add the 'kat' vhost
 
-Generate a safe password for the KAT user in rabbitmq. You can use the /dev/urandom method again:
+Generate a safe password for the KAT user in rabbitmq. You can use the /dev/urandom method again and put it in a shell variable to use it later:
 ```bash
 rabbitmq_pass=$(tr -dc A-Za-z0-9 < /dev/urandom | head -c 20)
 ```
@@ -177,8 +177,8 @@ rabbitmqctl set_permissions -p "kat" "kat" ".*" ".*" ".*"
 
 Now configure KAT to use the vhost we created and with the kat user. To do this, update the following settings for `/etc/kat/mula.conf`:
 ```bash
-SCHEDULER_RABBITMQ_DSN=amqp://kat:<the password>@localhost:5672/kat
-SCHEDULER_DSP_BROKER_URL=amqp://kat:<the password>@localhost:5672/kat
+SCHEDULER_RABBITMQ_DSN=amqp://kat:<password>@localhost:5672/kat
+SCHEDULER_DSP_BROKER_URL=amqp://kat:<password>@localhost:5672/kat
 ```
 
 And update the `QUEUE_URI` setting to the same value for the following files:
