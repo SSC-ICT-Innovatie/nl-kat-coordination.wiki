@@ -32,7 +32,7 @@ apt install postgresql
 
 Generate a secure password for the Rocky database user, as an example we'll use /dev/urandom:
 ```bash
-echo `tr -dc A-Za-z0-9 < /dev/urandom | head -c 20`
+echo $(tr -dc A-Za-z0-9 < /dev/urandom | head -c 20)
 ```
 
 To configure rocky to use this password, open `/etc/kat/rocky.conf` and fill in this password for `ROCKY_DB_PASSWORD`.
