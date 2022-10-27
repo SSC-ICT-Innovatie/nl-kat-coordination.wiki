@@ -8,7 +8,7 @@ Download the packages for all the components of KAT from here: <PACKAGES URL>
 
 After downloading they can be installed as follows:
 ```bash
-tar zcxf kat-debian-packages.tar.gz -C /opt && cd /opt/kat-debian-packages
+tar zvxf kat-debian-packages.tar.gz -C /opt && cd /opt/kat-debian-packages
 apt install --no-install-recommends ./kat-*_all.deb
 ```
 
