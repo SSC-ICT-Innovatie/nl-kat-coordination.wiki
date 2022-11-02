@@ -25,8 +25,6 @@ For those who want to understand the basic concept of OpenKAT, link:https://gith
 
 De actuele versie van OpenKAT staat op https://github.com/minvws/nl-kat-coordination/[NL-KAT-Coordination]
 
-De changelogs staan op de wiki. De actuele versie 1.10: https://github.com/minvws/nl-kat-coordination/releases/tag/v1.1.0[Changelog 1.10]
-
 == Installatie van OpenKAT
 
 Met de installatiehandleiding kan OpenKAT direct worden geïnstalleerd op een lokale machine, zodat het pakket gebruikt kan worden voor een eerste kennismaking met de software. De stap naar productie vraagt om keuzes met betrekking tot infrastructuur, beveiliging en configuratie die in de installatiehandleiding worden toegelicht. 
