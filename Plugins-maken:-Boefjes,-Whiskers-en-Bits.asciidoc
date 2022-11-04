@@ -1,9 +1,9 @@
 
-== Plugins voor OpenKAT: boefjes, whiskers en bits (rough version)
+== Plugins voor OpenKAT: boefjes, whiskers en bits
 
 OpenKAT is modulair en kan eenvoudig worden uitgebreid. Deze handleiding geeft een eerste aanzet voor de ontwikkeling van nieuwe plugins. OpenKAT komt met een KATalogus met boefjes, die via de front end van het systeem in te zien zijn. Uitgangspunt is dat alle informatie in de kleinste eenheid wordt verwerkt en opgeslagen, wat het modulaire karakter van OpenKAT waarborgt. 
 
-Deze handleiding legt uit hoe de plugins werken en hoe ze worden gemaakt, en geeft een overzicht van welke plugins er al zijn. 
+Deze handleiding legt uit hoe de plugins werken en hoe ze worden gemaakt, en geeft een overzicht van welke plugins er al zijn. De handleiding gaat uit van OpenKAT 1.3.0, aangezien de boefjes en normalizers hierin worden vereenvoudigd. 
 
 Deze handleiding overlapt deels met de functionele documentatie, die hier te vinden is: 
 
@@ -50,21 +50,13 @@ OpenKAT gaat er vanuit dat je alle informatie in zo klein mogelijke eenheden ver
 
 Om een bevinding te maken over een CVE bij een software versie heb je een string aan objecten: het aantreffen van de software, de versie, de CVE. Die combinatie leidt dan tot het object van de bevinding. 
 
-=== Hoe werken Boefjes? (met template en voorbeelden)
+=== Hoe werken Boefjes? 
 
 Een Boefje is een plugin voor OpenKAT die informatie ophaalt door een externe tool aan te roepen of zelf informatie op te vragen. Hierdoor zijn boefjes eenvoudig en licht, zelf te programmeren en aanpasbaar. Als je weet in waar de informatie zit die je wilt ophalen is het eenvoudig hier een boefje voor te schrijven.  Een boefje bestaat uit een aantal bestanden, waarin de verschillende onderdelen zijn opgenomen. 
 
-==== Template
-
-In de template tref je de bestanden aan met een korte toelichting. Het is een goede basis om een boefje mee te maken en een start van je eigen project. 
-
-link:files/kat_boefje_template_15062022.zip[Templates versie 15062022.zip]
-
-Het zip bestand bevat alle documenten die je kunt gebruiken voor je boefje. Daarnaast is het interessant om te kijken naar de andere bestaande boefjes, om zo de mogelijkheden van OpenKAT te leren kennen. 
-
 ==== Bestaande boefjes
 
-De voorbeeldboefjes zijn te bekijken via de KAT-alogus in OpenKAT, maar kunnen ook op github gevonden worden op:
+De bestaande boefjes zijn te bekijken via de KAT-alogus in OpenKAT, maar kunnen ook op github gevonden worden op:
 
 link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes[Overzicht boefjes]
 
@@ -73,89 +65,98 @@ link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes[Overzicht boefje
 Het boefje dat shodan aanroept geeft een goede eerste indruk van de mogelijkheden. Het boefje omvat de volgende bestanden. 
 
 * __init.py__, dat leeg blijft, 
-* boefje.py, met de normalizers en de objecten in het datamodel,
-* cover.png, met een bijpassende kattenfoto ten behoeve van de KAT-alogus
+* boefje.json, met de normalizers en de objecten in het datamodel,
+* cover.jpg, met een bijpassende kattenfoto ten behoeve van de KAT-alogus
 * description.md, eenvoudige documentatie van het boefje
 * main.py, het eigenlijke boefje
 * normalize.py, de normalizer (whiskers)
+* normalizer.json, wat accepteert en levert de normalizer
 * requirements.txt, met de benodigdheden voor dit boefje
+* schema.json, settings voor de webinterface
 
-===== boefje.py 
+===== boefje.json 
 
-boefje.py is de definitie van het boefje, met de positie in het datamodel, de bijbehorende normzalizer, de objecten en de bevindingen die de combinatie van boefje en normalizer kan aanleveren. 
+boefje.json is de definitie van het boefje, met de positie in het datamodel, de bijbehorende normzalizer, de objecten en de bevindingen die de combinatie van boefje en normalizer kan aanleveren. 
 
 De objecten die bij dit boefje horen zijn IPAddressV4, IPAddressV6, Finding, CVEFindingType. Dit boefje consumeert IP-adressen en produceert findings over de open poorten, aangevuld met de informatie over deze poorten.
 
+Bij Shodan hoort een API key, die je in de webinterface kunt toevoegen. 
+
 ....
-from octopoes.models.types import IPAddressV4, IPAddressV6, IPPort, Finding, CVEFindingType
 
-from boefjes.models import Boefje, Normalizer
-
-Shodan = Boefje(
-    id="shodan",
-    name="Shodan",
-    description=(
-        "Use Shodan to find open ports with vulnerabilities that are found on that port"
-    ),
-    consumes={"IPAddressV4", "IPAddressV6"},
-    produces={"IPPort", "Finding", "CVEFindingType"},
-)
-
-
-BOEFJES = [Shodan]
-NORMALIZERS = [
-    Normalizer(
-        name="kat_shodan_normalize",
-        module="kat_shodan.normalize",
-        consumes=[Shodan.id],
-        produces=Shodan.produces,
-    )
-]
+    {
+        "id": "shodan",
+        "name": "Shodan",
+        "description": "Use Shodan to find open ports with vulnerabilities that are found on that port",
+        "consumes": [
+            "IPAddressV4",
+            "IPAddressV6"
+        ],
+        "produces": [
+            "Finding",
+            "IPPort",
+            "CVEFindingType"
+        ],
+        "environment_keys": ["SHODAN_API"],
+        "scan_level": 1
+    }
 ....
 
 
-Met de template als basis kun je zelf een boefje.py aanmaken voor je eigen boefje. De template begint met de naam van je nieuwe boefje: 
+Met de template als basis kun je zelf een boefje.json aanmaken voor je eigen boefje. De template begint met de naam van je nieuwe boefje: 
 
 ....
-from boefjes.models import Boefje, Normalizer
 
 #replace with your own boefje information
-BoefjeName = Boefje(
-    id="boefje_name",
-    name="Boefje Name",
-    description=(
-        "This is the short description of your boefje"
-    )
+    {
+        "id": "boefje",
+        "name": "Boefje",
+        "description": "Beschrijving",
+
 ....
 
 Je boefje verzamelt informatie om er objecten van te maken. Geef de objecten aan die je boefje nodig heeft. Die objecten komen uit het datamodel. Mocht de informatie die je wilt ophalen nog niet in het datamodel zijn verwerkt moet je dit apart aanpassen. Verderop in dit document is in grote lijnen beschreven hoe dit werkt. 
 
 ....
-,
-    #replace this InputOOIs with the OOIS that your boefje takes as input, example: IPAddressV4
-    consumes={"InputOOI1", "InputOOI2"},
-    #replace this OutputOOIs with the OOIS that your boefje produces as output, example: IPPort
-    produces={"OutputOOI1", "OutputOOI2"},
-)
+        "consumes": [
+            "object uit het datamodel",
+            "nog een object uit het datamodel"
+        ],
+        "produces": [
+            "informatie",
+            "informatie"
+        ],
 ....
 
-Elk boefje heeft een of meer normalizers. De normalizers vertalen de output van het boefje naar objecten die in het datamodel passen. Ze worden in het boefje gespecificeerd en aangeroepen:
+Het boefje kan ook variabelen meenemen uit de webinterface, zoals bij Shodan de API key. Er zijn meer mogelijkheden, je kunt hier creatief mee zijn en de eindgebruiker settings laten meegeven vanuit de webinterface. 
 
+....
+        "environment_keys": ["SHODAN_API"],
+        "scan_level": 1
+....
+
+===== schema.json
+
+Om de gebruiker informatie te laten toevoegen via de webinterface voeg je het bestand schema.json toe aan de map waar je boefje staat. Deze json wordt gebruikt als basis voor een formulier voor de gebruiker. In dit geval kan deze er een API key in kwijt, maar het kan ook iets anders zijn waar je boefje op reageert. 
+
+....
+
+{
+  "title": "Arguments",
+  "type": "object",
+  "properties": {
+    "SHODAN_API": {
+      "title": "SHODAN_API",
+      "maxLength": 128,
+      "type": "string",
+      "description": "A Shodan API key (see https://developer.shodan.io/api/requirements)."
+    }
+  },
+  "required": [
+    "SHODAN_API"
+  ]
+}
 .....
-BOEFJES = [BoefjeName]
-
-#define one or more normalizer(s) here
-NORMALIZERS = [
-    Normalizer(
-        name="kat_boefje_name_normalize",
-        #replace this with the path to the normalizer of your boefje
-        module="kat_boefje_name.normalize",
-        consumes=[BoefjeName.id],
-        produces=BoefjeName.produces,
-    )
-]
-.....
-
 
 ===== main.py 
 
@@ -167,13 +168,13 @@ from typing import Tuple, Union
 
 import shodan
 
-from config import settings
-from job import BoefjeMeta
+from os import getenv
+from boefjes.job_models import BoefjeMeta
 
 
 def run(boefje_meta: BoefjeMeta) -> Tuple[BoefjeMeta, Union[bytes, str]]:
 
-    api = shodan.Shodan(settings.shodan_api)
+    api = shodan.Shodan(getenv("SHODAN_API"))
     input_ = boefje_meta.arguments["input"]
     ip = input_["address"]
     results = api.host(ip)
@@ -205,16 +206,79 @@ def run(boefje_meta: BoefjeMeta) -> Tuple[BoefjeMeta, Union[bytes, str]]:
     return boefje_meta, json.dumps(results)
 ....
 
+=== Hoe vertaal ik deze informatie in objecten: normalizers
 
+Een boefje haalt informatie op en geeft die aan een of meerdere normalizers, genaamd Whiskers. De normalizer importeert de informatie uit Bytes, vertaalt het in objecten en geeft ze aan Octopoes. Sinds OpenKAT 1.3.0 zijn de normalizers volledig zelfstandig. Ze bestaan uit de volgende bestanden: 
+
+* __init__.py
+* normalize.py
+* normalizer.json
+
+==== normalizer.json
+
+De normalizers vertalen de output van een boefje naar objecten die in het datamodel passen. Per normalizer wordt gedefinieerd welke input ze accepteren en wat ze leveren. In het geval van de shodan normalizer gaat het om de gehele output van het shodan boefje (gemaakt op basis van IP adres), waar bevindingen en poorten uitkomen. De normalizer.json definieert deze:
+
+....
+{
+    "id": "kat_shodan_normalize",
+    "consumes": [
+        "shodan"
+    ],
+    "produces": [
+        "Finding",
+        "IPPort",
+        "CVEFindingType"
+    ]
+}
+....
+
+==== normalize.py
+
+Het bestand normalize.py bevat de eigenlijke normalizer. 
+
+....
+import json
+from typing import Iterator, Union
+
+from octopoes.models import OOI, Reference
+from octopoes.models.ooi.findings import CVEFindingType, Finding
+from octopoes.models.ooi.network import IPPort, Protocol, PortState
+
+from boefjes.job_models import NormalizerMeta
+
+
+def run(normalizer_meta: NormalizerMeta, raw: Union[bytes, str]) -> Iterator[OOI]:
+    results = json.loads(raw)
+    ooi = Reference.from_str(normalizer_meta.boefje_meta.input_ooi)
+
+    for scan in results["data"]:
+        port_nr = scan["port"]
+        transport = scan["transport"]
+
+        ip_port = IPPort(
+            address=ooi,
+            protocol=Protocol(transport),
+            port=int(port_nr),
+            state=PortState("open"),
+        )
+        yield ip_port
+
+        if "vulns" in scan:
+            for cve, _ in scan["vulns"].items():
+                ft = CVEFindingType(id=cve)
+                f = Finding(finding_type=ft.reference, ooi=ip_port.reference)
+                yield ft
+                yield f
+....
 
 
 === Boefjes maken: Wat moet ik vooraf weten? 
 
-Met de template en voorbeelden kun je aan de slag. Als je zelf een boefje wilt maken stel je jezelf dan de volgende vragen: 
+Met de voorbeelden kun je aan de slag. Als je zelf een boefje wilt maken stel je jezelf dan de volgende vragen: 
 
-* Welke objecten wil ik vinden, waar staan ze in het datamodel
-* Welke tool is hiervoor geschikt en hoe spreek ik die aan
-* Welke output krijg ik en hoe vertaal ik die in een object
+* Welke objecten wil ik vinden, waar staan ze in het datamodel?
+* Welke tool is hiervoor geschikt en hoe spreek ik die aan?
+* Welke output krijg ik en hoe vertaal ik die in een object?
 
 Wil je een object toevoegen dan moet je weten met welke andere objecten er een logische relatie is. Een object is zo eenvoudig mogelijk. Daardoor explodeert een schijnbaar eenvoudige vraag soms in een hele boom aan onderdelen. 
 
@@ -309,7 +373,7 @@ from urllib.parse import urlparse
 import requests
 import urllib3
 
-from job import BoefjeMeta
+from boefjes.job_models import BoefjeMeta
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 logging.basicConfig(level=logging.INFO)
@@ -332,10 +396,7 @@ def run(boefje_meta: BoefjeMeta) -> Tuple[BoefjeMeta, Union[bytes, str]]:
         payloads = get_payloads(url, REPLY_FQDN, identifier)
 
         checks = [check(url, payload, TIMEOUT) for payload in payloads.values()]
-        header_checks = [
-            check_with_header(url, "User-Agent", payload, TIMEOUT)
-            for payload in payloads.values()
-        ]
+        header_checks = [check_with_header(url, "User-Agent", payload, TIMEOUT) for payload in payloads.values()]
 
         output[scheme] = {
             "checks": dict(zip(payloads.keys(), checks)),
@@ -345,14 +406,10 @@ def run(boefje_meta: BoefjeMeta) -> Tuple[BoefjeMeta, Union[bytes, str]]:
     return boefje_meta, json.dumps(output).encode()
 
 
-def check_with_header(
-    url_input: str, header_name: str, payload: str, timeout: int
-) -> Optional[str]:
+def check_with_header(url_input: str, header_name: str, payload: str, timeout: int) -> Optional[str]:
 
     try:
-        response = requests.get(
-            url_input, headers={header_name: payload}, verify=False, timeout=timeout
-        )
+        response = requests.get(url_input, headers={header_name: payload}, verify=False, timeout=timeout)
 
         return b64encode(response.content).decode()
     except requests.exceptions.ConnectionError as e:
@@ -387,52 +444,22 @@ def get_payloads(url_input: str, reply_host: str, identifier: str) -> Dict[str, 
     filled_payloads = [payload.format(combined) for payload in payloads]
 
     return dict(zip(payloads, filled_payloads))
-....
-
-===== Hoe vertaal ik deze informatie in objecten? 
-
-Een boefje haalt informatie op en geeft die aan een of meerdere normalizers, genaamd Whiskers. In de boefjes zijn die meegedefinieerd, je vind ze in normalizer.py in de map waar ook het boefje te vinden is. De boefjes geven de informatie aan Bytes, waar het wordt opgeslagen. De normalizer importeert de informatie uit Bytes, vertaalt het in objecten en geeft ze aan Octopoes. 
-
-Is de output van het boefje een PDF of een afbeelding, dan is er eerst een normalizer die hier tekst van maakt (via OCR of anders) en vervolgens een die de tekst op objecten scant, liefst per object een normalizer. De invulling van de normalizers is vrij: ze kijken naar de output van het boefje en doen de kleinst mogelijke taak. 
-
-De normalizer importeert de informatie uit Bytes. Hier worden de objecten IPPort, Protocol en PortState toegevoegd. Deze objecten gaan samen met de Findings en CVEFindingType naar Octopoes. Shodan levert zelf findings mee dus die kunnen direct als objecten worden meegegeven aan Octopoes. 
-
-In dit voorbeeld is de normalizer opgenomen die bij Shodan hoort: 
 
 ....
-import json
-from typing import Iterator, Union
-
-from octopoes.models import OOI, Reference
-from octopoes.models.ooi.findings import CVEFindingType, Finding
-from octopoes.models.ooi.network import IPPort, Protocol, PortState
-
-from job import NormalizerMeta
 
 
-def run(normalizer_meta: NormalizerMeta, raw: Union[bytes, str]) -> Iterator[OOI]:
-    results = json.loads(raw)
-    ooi = Reference.from_str(normalizer_meta.boefje_meta.input_ooi)
 
-    for scan in results["data"]:
-        port_nr = scan["port"]
-        transport = scan["transport"]
 
-        ip_port = IPPort(
-            address=ooi,
-            protocol=Protocol(transport),
-            port=int(port_nr),
-            state=PortState("open"),
-        )
-        yield ip_port
 
-        if "vulns" in scan:
-            for cve, _ in scan["vulns"].items():
-                ft = CVEFindingType(id=cve)
-                f = Finding(finding_type=ft.reference, ooi=ip_port.reference)
-                yield ft
-                yield f
-....
+
+
+
+
+
+
+
+
+
 
 
 ===== Bits: businessrules om objecten te beoordelen
