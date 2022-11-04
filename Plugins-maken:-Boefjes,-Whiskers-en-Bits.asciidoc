@@ -137,7 +137,7 @@ Het boefje kan ook variabelen meenemen uit de webinterface, zoals bij Shodan de 
 
 ===== schema.json
 
-Om de gebruiker informatie te laten toevoegen via de webinterface voeg je het bestand schema.json toe aan de map waar je boefje staat. Deze json wordt gebruikt als basis voor een formulier voor de gebruiker. In dit geval kan deze er een API key in kwijt, maar het kan ook iets anders zijn waar je boefje op reageert. 
+Om de gebruiker informatie te laten toevoegen via de webinterface voeg je het bestand schema.json toe aan de map waar je boefje staat. Deze json wordt gebruikt als basis voor een formulier voor de gebruiker. In dit geval kan deze er een API key in kwijt, maar het kan ook iets anders zijn waar je boefje op reageert. Dit Schema moet voldoen aan de https://json-schema.org/ standaard. Momenteel begrijpt OpenKAT echter alleen vrij ondiepe structuren. Zo worden niet alle veldtypes ondersteund, en begrijpt OpenKAT ook geen referenties. Of jouw Schema netjes wordt begrepen kun je testen door het settings-formulier in Rocky's KAT-alogus te bekijken voor jouw boefje.
 
 ....
 
@@ -160,7 +160,7 @@ Om de gebruiker informatie te laten toevoegen via de webinterface voeg je het be
 
 ===== main.py 
 
-Het boefje zelf pakt de shodan api, geeft daar een IP adres aan en accepteert de output. Deze output gaat naar Bytes en wordt door de normalizer geanalyseerd. 
+Het boefje importeert zelf de shodan api module, geeft daar een IP adres aan en accepteert de output. Deze output gaat naar Bytes en wordt door een (of meer) normalizers geanalyseerd. 
 
 ....
 import json
