@@ -156,7 +156,7 @@ Om de gebruiker informatie te laten toevoegen via de webinterface voeg je het be
     "SHODAN_API"
   ]
 }
-.....
+....
 
 ===== main.py 
 
