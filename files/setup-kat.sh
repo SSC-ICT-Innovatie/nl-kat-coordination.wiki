@@ -13,6 +13,7 @@ EOF
 
 cat > /etc/rabbitmq/rabbitmq.conf << EOF
 listeners.tcp.local = 127.0.0.1:5672
+listeners.tcp.local6 = ::1:5672
 EOF
 
 cat > /etc/rabbitmq/advanced.config << EOF
