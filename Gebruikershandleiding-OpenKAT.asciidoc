@@ -10,7 +10,7 @@ image::https://user-images.githubusercontent.com/76487016/173245799-036e559f-2bf
 
 == De eerste keer inloggen 
 
-Een lokale instance van OpenKAT is benaderbaar via http://localhost:8000. 
+Een lokale instance van OpenKAT is benaderbaar via https://localhost:8000. 
 
 === Admin account aanmaken
 
