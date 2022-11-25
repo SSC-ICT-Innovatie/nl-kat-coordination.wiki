@@ -8,26 +8,26 @@ Er zijn link:Plugins-maken:-Boefjes,-Whiskers-en-Bits[handige templates] om zelf
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_binaryedge[Binary edge]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_binaryedge[Binary edge]
 
 
 Maakt gebruik van de binaryedge database. Er zijn uitgebreide normalizers voor het verwerken van alle informatie uit deze database. 
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_crt_sh[CRT SH]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_crt_sh[CRT SH]
 
 Haalt certificaten op en checkt of de gegevens correct zijn. 
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_dicom[DICOM]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_dicom[DICOM]
 
 Het DICOM boefje zoekt naar toegankelijke DICOM servers, een standaard die voor de verwerking van medische foto's wordt gebruikt. 
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_dns[DNS]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_dns[DNS]
 
 The DNS lookup tool fetches all the DNS records for a domain. To do that it uses the dsnpython package. Currently, only
 A, AAAA, ans MX records are modelled.
@@ -62,20 +62,20 @@ The normalizer outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_dns_zone[DNS ZONE]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_dns_zone[DNS ZONE]
 
 Fetch the parent DNS zone of a DNS zone
 -> description.md is niet correct! 
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_dnssec[DNSSEC]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_dnssec[DNSSEC]
 
 Validates DNSSec of a hostname
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_fierce[Fierce]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_fierce[Fierce]
 
 Fierce is a semi-lightweight scanner that helps locate non-contiguous IP space and hostnames against specified domains. It's really meant as a pre-cursor to nmap, unicornscan, nessus, nikto, etc, since all of those require that you already know what IP space you are looking for. This does not perform exploitation and does not scan the whole internet indiscriminately. It is meant specifically to locate likely targets both inside and outside a corporate network. Because it uses DNS primarily you will often find mis-configured networks that leak internal address space. That's especially useful in targeted malware. KAT uses fierce with the module from https://github.com/mschwager/fierce.
 
@@ -116,13 +116,13 @@ Fierce outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_green_hosting[Green Hosting]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_green_hosting[Green Hosting]
 
 Use the Green Web Foundation Partner API to check whether the website is hosted on a green server. Meaning it runs on renewable energy and/or offsets its carbon footprint
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_ipv6_nameservers[IPV6 Nameservers]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_ipv6_nameservers[IPV6 Nameservers]
 
 The IPv6 name server tool checks if the provided hostname has name servers that are accessible via IPv6 and if there are at least two name servers that can be reached via IPv6. The linux tool 'dig' is used for this analysis.
 
@@ -151,7 +151,7 @@ The IPv6 name server boefje outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_ipv6_webservers[IPV6 Webservers]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_ipv6_webservers[IPV6 Webservers]
 
 The IPv6 web server tool checks if the provided hostname has web servers that are accessible via IPv6 and if there are
 at least one web server that can be reached via IPv6. The python package 'socket' is used for this analysis.
@@ -180,7 +180,7 @@ THe IPv6 web server boefje outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_leakix[Leakix]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_leakix[Leakix]
 
 LeakIX is a project that goes around the Internet and finds services to index them. It gathers information on the Internet on the most common security misconfigurations currently open.
 
@@ -214,7 +214,7 @@ LeakIX currently outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_log4shell[LOG4shell]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_log4shell[LOG4shell]
 
 Log4shell is a popular name for [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/CVE-2021-44228).
 This vulnerability allows attackers to perform remote code execution (RCE).
@@ -241,13 +241,13 @@ Log4shell outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_manyportsopen[Manyportsopen]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_manyportsopen[Manyportsopen]
 
 Check if there are many ports open that were not before
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_nmap[NMAP]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_nmap[NMAP]
 
 Nmap is a network scanning tool that uses IP packets to identify all the devices connected to a network and to provide
 information on the services and operating systems they are running. In KAT, a Python wrapper around Nmap is used to find
@@ -298,7 +298,7 @@ Nmap outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_shodan[Shodan]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_shodan[Shodan]
 
 
 Shodan is a search engine that lets users search for various types of servers (webcams, routers, servers, etc.) connected to the internet using a variety of filters. Shodan collects data mostly on web servers (HTTP or HTTPS – ports 80, 8080, 443, 8443), as well as FTP (port 21), SSH (port 22), Telnet (port 23), SNMP (port 161), IMAP (ports 143, or (
@@ -331,7 +331,7 @@ Shodan currently outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_snyk[Snyk]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_snyk[Snyk]
 
 According to the website snyk.io: Find and automatically fix vulnerabilities in your code, open source dependencies, containers, and infrastructure as code — all powered by Snyk’s industry-leading security intelligence.
 
@@ -358,43 +358,43 @@ Snyk currently outputs the following OOIs:
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_spf[SPF (under construction)]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_spf[SPF (under construction)]
 
 Fetch the DNS record(s) of a host
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_ssl_certificates[SSL Certificates]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_ssl_certificates[SSL Certificates]
 
 Scan SSL certificates of websites
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_ssl_scan[SSL Scan]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_ssl_scan[SSL Scan]
 
 Scan SSL/TLS versions of websites
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_webpage_analysis[Webpage analysis]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_webpage_analysis[Webpage analysis]
 
 Downloads a resource and uses several different normalizers to analyze. 
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_website_similarity[Website Similarity]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_website_similarity[Website Similarity]
 
 Check if the websites hosted on IPv4 and IPv6 are the same
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_website_software[Website Software]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_website_software[Website Software]
 
 Scan for software on websites using Wappalyzer
 
 '''
 
-=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/kat_wpscan[WP Scan]
+=== link:https://github.com/minvws/nl-kat-boefjes/tree/main/boefjes/plugins/kat_wpscan[WP Scan]
 
 The WPScan is a black box WordPress security scanner written for security professionals and blog maintainers to test the security of their WordPress sites. The WPScan tool uses a database of 23,679 WordPress vulnerabilities. WPScan requires an API key when performing less than 25 scans per day.
 
