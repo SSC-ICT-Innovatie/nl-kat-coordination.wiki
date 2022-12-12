@@ -1,7 +1,8 @@
+= Hardening van OpenKAT
 
-= Hardening OpenKAT
+Het is goed om te beseffen dat de standaard installatie van OpenKAT geschikt is voor lokaal gebruik. Het wordt daarom afgeraden om OpenKAT zomaar op een internet-facing server (VPS) te installeren. Hardening is het extra veiliger maken van een softwareinstallatie. 
 
-Hardening is het veilig maken van je omgeving. De standaard installatie van OpenKAT is geschikt voor lokaal gebruik. Installeer je de software in een productieomgeving, zorg dan dat je een veilige configuratie draait. De volgende aanpassingen zijn een eerste stap: 
+Wanneer OpenKAT in een productieomgeving wordt geïnstalleerd, zorg dan dat een veilige configuratie draait. De volgende aanpassingen zijn een eerste stap hiervoor. 
 
 == Password Django installatie
 
@@ -13,7 +14,7 @@ Rocky is de webinterface. Deze plaatst cookies voor sessies van 1209600 seconden
 Sessies zijn beperkt tot 2 uur op basis van de default configuratie. 
 
  
-== Security headers
+== Security HTTP headers
 
 Rocky verwacht een reverse proxy die TLS kan afhandelen. Dit is een goede plek om de security headers in te stellen: 
 
@@ -23,47 +24,20 @@ Rocky verwacht een reverse proxy die TLS kan afhandelen. Dit is een goede plek o
 | Header
 | Settings
 
-| X-Frame-Options
-| Deny
-
-| X-Content-Type-Options
-| nosniff
-
-| Content-Security-Policy
-| default-src 'self'; object-src 'none'; child-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests; block-all-mixed-content
-
-| X-Permitted-Cross-Domain-Policies
-| none
-
-| Referrer-Policy
-| no-referrer
-
-| Clear-Site-Data
-| "cache","cookies","storage" (Optioneel bij reverse NGINX proxies, "cookies" weglaten)
-
-| Cross-Origin-Embedder-Policy (COEP)
-| require-corp
-
-| Cross-Origin-Opener-Policy (COOP)
-| same-origin
-
-| Cross-Origin-Resource-Policy (CORP)
-| same-origin
-
-| Permissions-Policy
-| accelerometer=(),autoplay=(),camera=(),display-capture=(),document-domain=(),encrypted-media=(),fullscreen=(),geolocation=(),gyroscope=(),magnetometer=(),microphone=(),midi=(),payment=(),picture-in-picture=(),publickey-credentials-get=(),screen-wake-lock=(),sync-xhr=(self),usb=(),web-share=(),xr-spatial-tracking=()
-
 | Cache-Control
-| no-store, max-age=0
+| no-store
 
 | Pragma
 | no-cache
 
+| Permissions-Policy
+| accelerometer=(),autoplay=(),camera=(),display-capture=(),document-domain=(),encrypted-media=(),fullscreen=(),geolocation=(),gyroscope=(),magnetometer=(),microphone=(),midi=(),payment=(),picture-in-picture=(),publickey-credentials-get=(),screen-wake-lock=(),sync-xhr=(self),usb=(),web-share=(),xr-spatial-tracking=()
+
 | X-DNS-Prefetch-Control
 | off
 
-| Expect-CT
-| max-age=86400, enforce
+| X-Permitted-Cross-Domain-Policies
+| none
 
 |=== 
 
