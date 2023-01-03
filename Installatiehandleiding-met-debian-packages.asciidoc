@@ -224,7 +224,7 @@ sudo systemctl enable kat-rocky kat-mula kat-bytes kat-boefjes kat-normalizers k
 
 By default OpenKAT will be accessible in your browser through `https://<server IP>:8000`. There, Rocky will take you through the steps of setting up your account and running your first boefjes.
 
-== Upgrading OpenKAT
+= Upgrading OpenKAT
 
 You can upgrade OpenKAT by installing the newer packages:
 
