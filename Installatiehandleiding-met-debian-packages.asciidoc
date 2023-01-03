@@ -223,3 +223,31 @@ sudo systemctl enable kat-rocky kat-mula kat-bytes kat-boefjes kat-normalizers k
 == Start using OpenKAT
 
 By default OpenKAT will be accessible in your browser through `https://<server IP>:8000`. There, Rocky will take you through the steps of setting up your account and running your first boefjes.
+
+== Upgrading OpenKAT
+
+You can upgrade OpenKAT by installing the newer packages:
+
+```bash
+tar zvxf kat-debian-packages.tar.gz -C /opt && cd /opt/kat-debian-packages
+apt install --no-install-recommends ./kat-*_all.deb
+```
+
+After installation you need to run the database migrations and load fixture again. For Rocky DB:
+
+```bash
+sudo -u kat rocky-cli migrate
+sudo -u kat rocky-cli loaddata /usr/share/kat-rocky/OOI_database_seed.json
+```
+
+For KAT-alogus DB
+
+```bash
+sudo -u kat update-katalogus-db
+```
+
+For Bytes DB:
+
+```bash
+sudo -u kat update-bytes-db
+```
